@@ -355,7 +355,7 @@ def load_metadata():
 try:
     model_metadata = {}
     model_metadata = load_metadata()
-    if model_metadata.get("artifact_schema_version") != 3:
+    if model_metadata.get("artifact_schema_version") != 4:
         raise RuntimeError("Model metadata is missing or outdated. Train the harmonized model before starting the app.")
     model = load_model()
     REFERENCE_YEAR = int(model_metadata.get("reference_year", REFERENCE_YEAR))
@@ -730,8 +730,8 @@ with right_col:
         )
 
         st.write(
-            "**Algorithms compared:** Ridge Regression with raw and log-transformed targets, "
-            "Random Forest and Extra Trees."
+            "**Algorithms compared:** Simple and Multiple Linear Regression, Ridge, "
+            "Lasso, Random Forest, Extra Trees and Gradient Boosting."
         )
 
         st.write(
@@ -740,7 +740,7 @@ with right_col:
 
         st.write(f"**Selected model:** {model_metadata.get('selected_model', 'Model artifact not accompanied by metadata')}.")
         if model_metadata:
-            st.write(f"**Dataset:** {model_metadata.get('combined_valid_unique_rows', 'Unknown'):,} valid unique records from the four supplied sources.")
+            st.write(f"**Dataset:** {model_metadata.get('model_rows', 'Unknown'):,} valid unique records from the four supplied sources.")
             st.write(f"**Scope filter:** excluded {model_metadata.get('excluded_two_wheeler_rows', 0):,} motorcycle/scooter rows from the 301-row source; original CSVs are preserved.")
             st.write("**Price unit:** Indian rupees (INR). The 301-row source was converted from lakh units.")
             st.write("**Selection:** lowest 5-fold grouped cross-validation MAE on the training partition; the holdout comparison is in preprocessed_model_comparison.csv.")

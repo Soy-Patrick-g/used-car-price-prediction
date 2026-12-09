@@ -101,7 +101,8 @@ class UsedCarFeatureEngineer(BaseEstimator, TransformerMixin):
 
 
 def build_preprocessor(model_family: str = "linear", include_specs: bool = False,
-                       numeric_imputation: str = "median", min_category_frequency: int = 10):
+                       numeric_imputation: str = "median", min_category_frequency: int = 10,
+                       force_dense: bool = False):
     """Create model-appropriate preprocessing; fit only inside estimator pipelines.
 
     Linear models receive log1p transforms for right-skewed numeric predictors and
@@ -137,16 +138,18 @@ def build_preprocessor(model_family: str = "linear", include_specs: bool = False
             ("numeric", SimpleImputer(strategy=numeric_imputation, add_indicator=True), numeric),
             ("categorical", categorical_pipe, cats),
         ]
-    return ColumnTransformer(transformers, remainder="drop", verbose_feature_names_out=True)
+    return ColumnTransformer(transformers, remainder="drop", verbose_feature_names_out=True,
+                             sparse_threshold=0.0 if force_dense else 0.3)
 
 
 def build_pipeline(regressor, model_family: str = "linear", include_specs: bool = False,
-                   numeric_imputation: str = "median", min_category_frequency: int = 10):
+                   numeric_imputation: str = "median", min_category_frequency: int = 10,
+                   force_dense: bool = False):
     """Return a deployable sklearn Pipeline whose fit owns all learned preprocessing."""
     return Pipeline([
         ("feature_engineering", UsedCarFeatureEngineer(include_specs=include_specs)),
         ("preprocessor", build_preprocessor(model_family, include_specs, numeric_imputation,
-                                             min_category_frequency)),
+                                             min_category_frequency, force_dense)),
         ("regressor", regressor),
     ])
 

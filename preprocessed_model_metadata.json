@@ -1,0 +1,60 @@
+{
+  "source_rows": {
+    "car_data_301.csv": 301,
+    "car_details.csv": 4340,
+    "car_details_v3.csv": 8128,
+    "car_details_v4.csv": 2059
+  },
+  "model_rows": 12720,
+  "excluded_two_wheeler_rows": 85,
+  "currency": "INR",
+  "reference_year": 2026,
+  "artifact_schema_version": 4,
+  "selected_model": "Gradient Boosting Regressor",
+  "selection_metric": "lowest mean 5-fold grouped CV MAE on training partition",
+  "holdout_strategy": "20% GroupShuffleSplit by normalized Car_Name, random_state=42",
+  "cv_strategy": "5-fold GroupKFold by normalized Car_Name",
+  "features": [
+    "Car_Name",
+    "Kms_Driven",
+    "Fuel_Type",
+    "Seller_Type",
+    "Transmission",
+    "Owner",
+    "Vehicle_Age"
+  ],
+  "categorical_features": [
+    "Car_Name",
+    "Fuel_Type",
+    "Seller_Type",
+    "Transmission",
+    "Owner"
+  ],
+  "engineered_numeric_features": [
+    "Vehicle_Age",
+    "Kms_Driven",
+    "Km_Per_Year",
+    "Age_Mileage_Interaction",
+    "Owner_Count"
+  ],
+  "model_comparison_file": "preprocessed_model_comparison.csv",
+  "cv_scores_file": "preprocessed_model_cv_scores.csv",
+  "test_metrics": {
+    "CV_Rank": 1,
+    "Model": "Gradient Boosting Regressor",
+    "CV_MAE_Mean_INR": 288218.9108188539,
+    "CV_MAE_SD_INR": 31187.90242274613,
+    "CV_RMSE_Mean_INR": 938970.5586239077,
+    "CV_R2_Mean": 0.349319500552697,
+    "Test_MAE_INR": 285032.9140929358,
+    "Test_MSE_INR2": 860507160155.5394,
+    "Test_RMSE_INR": 927635.25167791,
+    "Test_R2": 0.3672654308001361,
+    "Test_MAPE_pct": 39.98403412993605,
+    "CV_Seconds": 21.06188700000166,
+    "Final_Training_Seconds": 7.161439999999857,
+    "Holdout_Predict_Seconds": 0.03463250000095286,
+    "Prediction_ms_per_row": 0.013258996937577665
+  },
+  "model_file": "preprocessed_used_car_price_model.joblib"
+}
