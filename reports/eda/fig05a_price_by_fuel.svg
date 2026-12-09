@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540" viewBox="0 0 940 540">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247}.title{font-size:19px;font-weight:700}.sub{font-size:12px;fill:#58677a}.axis{font-size:11px;fill:#4e5c6d}.tick{stroke:#dce3ea;stroke-width:1}.grid{stroke:#e8edf2;stroke-width:1}.label{font-size:12px;font-weight:600}.small{font-size:10px;fill:#536274}</style>
+<text x="470.0" y="30" text-anchor="middle" class="title">Selling price by fuel type</text>
+<text x="470.0" y="50" text-anchor="middle" class="sub">Top categories by frequency; box summaries shown in log10(INR); individual outliers omitted</text>
+<line x1="100" y1="440.0" x2="915" y2="440.0" class="grid"/><text x="90" y="444.0" text-anchor="end" class="axis">₹50,000</text>
+<line x1="100" y1="351.25" x2="915" y2="351.25" class="grid"/><text x="90" y="355.25" text-anchor="end" class="axis">₹161,927</text>
+<line x1="100" y1="262.5" x2="915" y2="262.5" class="grid"/><text x="90" y="266.5" text-anchor="end" class="axis">₹524,404</text>
+<line x1="100" y1="173.75" x2="915" y2="173.75" class="grid"/><text x="90" y="177.75" text-anchor="end" class="axis">₹1,698,300</text>
+<line x1="100" y1="85.0" x2="915" y2="85.0" class="grid"/><text x="90" y="89.0" text-anchor="end" class="axis">₹5,500,000</text>
+<line x1="201.875" y1="134.65180398869674" x2="201.875" y2="356.0278551856273" stroke="#253247"/>
+<rect x="155.0125" y="224.18062497647995" width="93.72500000000001" height="69.94277353631313" fill="#70a8d0" stroke="#1769aa"/>
+<line x1="155.0125" y1="258.90088765429493" x2="248.7375" y2="258.90088765429493" stroke="#172b3e" stroke-width="2"/>
+<text x="201.875" y="460" text-anchor="middle" class="axis">Diesel</text>
+<text x="201.875" y="477" text-anchor="middle" class="small">n=6,629</text>
+<line x1="405.625" y1="204.70354610984066" x2="405.625" y2="414.5882048843759" stroke="#253247"/>
+<rect x="358.7625" y="259.59061113203893" width="93.72500000000001" height="81.59860468600988" fill="#70a8d0" stroke="#1769aa"/>
+<line x1="358.7625" y1="298.63364569377495" x2="452.4875" y2="298.63364569377495" stroke="#172b3e" stroke-width="2"/>
+<text x="405.625" y="460" text-anchor="middle" class="axis">Petrol</text>
+<text x="405.625" y="477" text-anchor="middle" class="small">n=5,952</text>
+<line x1="609.375" y1="246.9378825174586" x2="609.375" y2="369.24639914892435" stroke="#253247"/>
+<rect x="562.5125" y="277.4898898171798" width="93.72500000000001" height="54.487003392347106" fill="#70a8d0" stroke="#1769aa"/>
+<line x1="562.5125" y1="298.63364569377495" x2="656.2375" y2="298.63364569377495" stroke="#172b3e" stroke-width="2"/>
+<text x="609.375" y="460" text-anchor="middle" class="axis">CNG</text>
+<text x="609.375" y="477" text-anchor="middle" class="small">n=145</text>
+<line x1="813.125" y1="304.67880682898476" x2="813.125" y2="423.9018897982711" stroke="#253247"/>
+<rect x="766.2625" y="318.44849580224" width="93.72500000000001" height="55.432431767969945" fill="#70a8d0" stroke="#1769aa"/>
+<line x1="766.2625" y1="337.21334017705476" x2="859.9875" y2="337.21334017705476" stroke="#172b3e" stroke-width="2"/>
+<text x="813.125" y="460" text-anchor="middle" class="axis">LPG</text>
+<text x="813.125" y="477" text-anchor="middle" class="small">n=65</text>
+<text x="507.5" y="520" text-anchor="middle" class="label">Fuel_Type</text>
+</svg>

@@ -1,0 +1,60 @@
+source,feature,category,count
+car_data_301.csv,Fuel_Type,Petrol,239
+car_data_301.csv,Fuel_Type,Diesel,58
+car_data_301.csv,Fuel_Type,CNG,2
+car_data_301.csv,Transmission,Manual,260
+car_data_301.csv,Transmission,Automatic,39
+car_data_301.csv,Seller_Type,Dealer,193
+car_data_301.csv,Seller_Type,Individual,106
+car_data_301.csv,Owner,0,288
+car_data_301.csv,Owner,1,10
+car_data_301.csv,Owner,3,1
+car_details.csv,Fuel_Type,Diesel,1800
+car_details.csv,Fuel_Type,Petrol,1717
+car_details.csv,Fuel_Type,CNG,37
+car_details.csv,Fuel_Type,LPG,22
+car_details.csv,Fuel_Type,Electric,1
+car_details.csv,Transmission,Manual,3265
+car_details.csv,Transmission,Automatic,312
+car_details.csv,Seller_Type,Individual,2832
+car_details.csv,Seller_Type,Dealer,712
+car_details.csv,Seller_Type,Trustmark Dealer,33
+car_details.csv,Owner,First Owner,2218
+car_details.csv,Owner,Second Owner,978
+car_details.csv,Owner,Third Owner,289
+car_details.csv,Owner,Fourth & Above Owner,75
+car_details.csv,Owner,Test Drive Car,17
+car_details_v3.csv,Fuel_Type,Diesel,3723
+car_details_v3.csv,Fuel_Type,Petrol,3058
+car_details_v3.csv,Fuel_Type,CNG,56
+car_details_v3.csv,Fuel_Type,LPG,38
+car_details_v3.csv,Transmission,Manual,6294
+car_details_v3.csv,Transmission,Automatic,581
+car_details_v3.csv,Seller_Type,Individual,6201
+car_details_v3.csv,Seller_Type,Dealer,647
+car_details_v3.csv,Seller_Type,Trustmark Dealer,27
+car_details_v3.csv,Owner,First Owner,4204
+car_details_v3.csv,Owner,Second Owner,1963
+car_details_v3.csv,Owner,Third Owner,535
+car_details_v3.csv,Owner,Fourth & Above Owner,169
+car_details_v3.csv,Owner,Test Drive Car,4
+car_details_v4.csv,Fuel_Type,Diesel,1048
+car_details_v4.csv,Fuel_Type,Petrol,938
+car_details_v4.csv,Fuel_Type,CNG,50
+car_details_v4.csv,Fuel_Type,Electric,7
+car_details_v4.csv,Fuel_Type,LPG,5
+car_details_v4.csv,Fuel_Type,Hybrid,3
+car_details_v4.csv,Fuel_Type,CNG + CNG,1
+car_details_v4.csv,Fuel_Type,Petrol + CNG,1
+car_details_v4.csv,Fuel_Type,Petrol + LPG,1
+car_details_v4.csv,Transmission,Manual,1131
+car_details_v4.csv,Transmission,Automatic,923
+car_details_v4.csv,Seller_Type,Individual,1992
+car_details_v4.csv,Seller_Type,Corporate,57
+car_details_v4.csv,Seller_Type,Commercial Registration,5
+car_details_v4.csv,Owner,First,1615
+car_details_v4.csv,Owner,Second,372
+car_details_v4.csv,Owner,Third,42
+car_details_v4.csv,Owner,UnRegistered Car,21
+car_details_v4.csv,Owner,Fourth,3
+car_details_v4.csv,Owner,4 or More,1

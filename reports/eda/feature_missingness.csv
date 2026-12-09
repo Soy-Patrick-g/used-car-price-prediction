@@ -1,0 +1,51 @@
+source,feature,dtype,missing_n,missing_pct,unique_nonmissing
+car_data_301.csv,Car_Name,str,0,0.0,98
+car_data_301.csv,Year,int64,0,0.0,16
+car_data_301.csv,Selling_Price,float64,0,0.0,156
+car_data_301.csv,Present_Price,float64,0,0.0,147
+car_data_301.csv,Kms_Driven,int64,0,0.0,206
+car_data_301.csv,Fuel_Type,str,0,0.0,3
+car_data_301.csv,Seller_Type,str,0,0.0,2
+car_data_301.csv,Transmission,str,0,0.0,2
+car_data_301.csv,Owner,int64,0,0.0,3
+car_details.csv,name,str,0,0.0,1491
+car_details.csv,year,int64,0,0.0,27
+car_details.csv,selling_price,int64,0,0.0,445
+car_details.csv,km_driven,int64,0,0.0,770
+car_details.csv,fuel,str,0,0.0,5
+car_details.csv,seller_type,str,0,0.0,3
+car_details.csv,transmission,str,0,0.0,2
+car_details.csv,owner,str,0,0.0,5
+car_details_v3.csv,name,str,0,0.0,2058
+car_details_v3.csv,year,int64,0,0.0,29
+car_details_v3.csv,selling_price,int64,0,0.0,677
+car_details_v3.csv,km_driven,int64,0,0.0,921
+car_details_v3.csv,fuel,str,0,0.0,4
+car_details_v3.csv,seller_type,str,0,0.0,3
+car_details_v3.csv,transmission,str,0,0.0,2
+car_details_v3.csv,owner,str,0,0.0,5
+car_details_v3.csv,mileage,str,221,2.718996062992126,393
+car_details_v3.csv,engine,str,221,2.718996062992126,121
+car_details_v3.csv,max_power,str,215,2.645177165354331,322
+car_details_v3.csv,torque,str,222,2.731299212598425,441
+car_details_v3.csv,seats,float64,221,2.718996062992126,9
+car_details_v4.csv,Make,str,0,0.0,33
+car_details_v4.csv,Model,str,0,0.0,1050
+car_details_v4.csv,Price,int64,0,0.0,619
+car_details_v4.csv,Year,int64,0,0.0,22
+car_details_v4.csv,Kilometer,int64,0,0.0,847
+car_details_v4.csv,Fuel Type,str,0,0.0,9
+car_details_v4.csv,Transmission,str,0,0.0,2
+car_details_v4.csv,Location,str,0,0.0,77
+car_details_v4.csv,Color,str,0,0.0,17
+car_details_v4.csv,Owner,str,0,0.0,6
+car_details_v4.csv,Seller Type,str,0,0.0,3
+car_details_v4.csv,Engine,str,80,3.885381253035454,108
+car_details_v4.csv,Max Power,str,80,3.885381253035454,335
+car_details_v4.csv,Max Torque,str,80,3.885381253035454,290
+car_details_v4.csv,Drivetrain,str,136,6.605148130160273,3
+car_details_v4.csv,Length,float64,64,3.108305002428363,248
+car_details_v4.csv,Width,float64,64,3.108305002428363,170
+car_details_v4.csv,Height,float64,64,3.108305002428363,196
+car_details_v4.csv,Seating Capacity,float64,64,3.108305002428363,6
+car_details_v4.csv,Fuel Tank Capacity,float64,113,5.488101019912579,55

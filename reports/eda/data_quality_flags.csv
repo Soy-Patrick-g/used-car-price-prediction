@@ -1,0 +1,5 @@
+source,rows,raw_duplicates,missing_core_after_map,price_nonpositive,negative_km,zero_km,km_over_500k,km_over_1m,year_before_1980,year_after_2026,engine_nonpositive,engine_over_8000cc,price_iqr_low_fence,price_iqr_high_fence,price_iqr_flag_count
+car_data_301.csv,301,2,0,0,0,0,0,0,0,0,0,0,-687500.0,1372500.0,16
+car_details.csv,4340,763,0,0,0,0,2,0,0,0,0,0,-400000.0,1200000.0,170
+car_details_v3.csv,8128,1202,0,0,0,0,3,2,0,0,0,0,-326750.0,1211250.0,324
+car_details_v4.csv,2059,0,0,0,0,1,2,1,0,0,0,0,-1675002.5,4085001.5,215

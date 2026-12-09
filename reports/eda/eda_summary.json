@@ -1,0 +1,525 @@
+{
+  "source_profiles": [
+    {
+      "source": "car_data_301.csv",
+      "records": 301,
+      "features": 9,
+      "missing_cells": 0,
+      "duplicate_rows": 2,
+      "columns": "Car_Name; Year; Selling_Price; Present_Price; Kms_Driven; Fuel_Type; Seller_Type; Transmission; Owner",
+      "dtypes": "Car_Name:str; Year:int64; Selling_Price:float64; Present_Price:float64; Kms_Driven:int64; Fuel_Type:str; Seller_Type:str; Transmission:str; Owner:int64"
+    },
+    {
+      "source": "car_details.csv",
+      "records": 4340,
+      "features": 8,
+      "missing_cells": 0,
+      "duplicate_rows": 763,
+      "columns": "name; year; selling_price; km_driven; fuel; seller_type; transmission; owner",
+      "dtypes": "name:str; year:int64; selling_price:int64; km_driven:int64; fuel:str; seller_type:str; transmission:str; owner:str"
+    },
+    {
+      "source": "car_details_v3.csv",
+      "records": 8128,
+      "features": 13,
+      "missing_cells": 1100,
+      "duplicate_rows": 1202,
+      "columns": "name; year; selling_price; km_driven; fuel; seller_type; transmission; owner; mileage; engine; max_power; torque; seats",
+      "dtypes": "name:str; year:int64; selling_price:int64; km_driven:int64; fuel:str; seller_type:str; transmission:str; owner:str; mileage:str; engine:str; max_power:str; torque:str; seats:float64"
+    },
+    {
+      "source": "car_details_v4.csv",
+      "records": 2059,
+      "features": 20,
+      "missing_cells": 745,
+      "duplicate_rows": 0,
+      "columns": "Make; Model; Price; Year; Kilometer; Fuel Type; Transmission; Location; Color; Owner; Seller Type; Engine; Max Power; Max Torque; Drivetrain; Length; Width; Height; Seating Capacity; Fuel Tank Capacity",
+      "dtypes": "Make:str; Model:str; Price:int64; Year:int64; Kilometer:int64; Fuel Type:str; Transmission:str; Location:str; Color:str; Owner:str; Seller Type:str; Engine:str; Max Power:str; Max Torque:str; Drivetrain:str; Length:float64; Width:float64; Height:float64; Seating Capacity:float64; Fuel Tank Capacity:float64"
+    }
+  ],
+  "combined_raw_rows": 14828,
+  "valid_core_rows_before_dedup": 14828,
+  "deduplicated_rows": 12805,
+  "removed_cross_source_or_repeat_core_rows": 2023,
+  "price_unit": "INR; 301-row source multiplied by 100,000 from lakh units",
+  "vehicle_age_reference_year": 2026,
+  "price": {
+    "n": 12805,
+    "mean": 694204.5907848497,
+    "median": 434999.0,
+    "std": 1166162.3412744487,
+    "min": 10000.0,
+    "p01": 50000.0,
+    "q1": 250000.0,
+    "q3": 700000.0,
+    "p99": 5500000.0,
+    "max": 35000000.0,
+    "skew": 9.337508171782407
+  },
+  "feature_spearman_with_price": {
+    "Vehicle_Age": {
+      "n": 12805,
+      "rho": -0.6970874946693295,
+      "p_value": 0.0
+    },
+    "Kms_Driven": {
+      "n": 12805,
+      "rho": -0.3003847507867786,
+      "p_value": 2.937092293611987e-265
+    },
+    "Engine_CC": {
+      "n": 8643,
+      "rho": 0.5539575657978895,
+      "p_value": 0.0
+    }
+  },
+  "correlations_by_source": [
+    {
+      "source": "car_data_301.csv",
+      "feature": "Vehicle_Age",
+      "n": 299,
+      "spearman_rho": -0.27920280363635014,
+      "p_value": 9.31686649693947e-07
+    },
+    {
+      "source": "car_data_301.csv",
+      "feature": "Kms_Driven",
+      "n": 299,
+      "spearman_rho": 0.14326157520733548,
+      "p_value": 0.013151082609966459
+    },
+    {
+      "source": "car_details.csv",
+      "feature": "Vehicle_Age",
+      "n": 3577,
+      "spearman_rho": -0.6998829454494858,
+      "p_value": 0.0
+    },
+    {
+      "source": "car_details.csv",
+      "feature": "Kms_Driven",
+      "n": 3577,
+      "spearman_rho": -0.3058734640004383,
+      "p_value": 2.417433432459165e-78
+    },
+    {
+      "source": "car_details_v3.csv",
+      "feature": "Vehicle_Age",
+      "n": 6875,
+      "spearman_rho": -0.7047856453608119,
+      "p_value": 0.0
+    },
+    {
+      "source": "car_details_v3.csv",
+      "feature": "Kms_Driven",
+      "n": 6875,
+      "spearman_rho": -0.2893091744237553,
+      "p_value": 1.1591464209253615e-132
+    },
+    {
+      "source": "car_details_v3.csv",
+      "feature": "Engine_CC",
+      "n": 6669,
+      "spearman_rho": 0.48130098504484886,
+      "p_value": 0.0
+    },
+    {
+      "source": "car_details_v4.csv",
+      "feature": "Vehicle_Age",
+      "n": 2054,
+      "spearman_rho": -0.5216868037476996,
+      "p_value": 9.515700956225349e-144
+    },
+    {
+      "source": "car_details_v4.csv",
+      "feature": "Kms_Driven",
+      "n": 2054,
+      "spearman_rho": -0.2818506737839941,
+      "p_value": 8.145414463584592e-39
+    },
+    {
+      "source": "car_details_v4.csv",
+      "feature": "Engine_CC",
+      "n": 1974,
+      "spearman_rho": 0.7365468136769153,
+      "p_value": 0.0
+    }
+  ],
+  "engine_cc_coverage_pct": 67.49707145646232,
+  "within_1pct_tail_records": 249,
+  "price_by_source": [
+    {
+      "Source": "car_data_301.csv",
+      "count": 299,
+      "median": 351000.0,
+      "mean": 458963.2107023411,
+      "min": 10000.0,
+      "max": 3500000.0
+    },
+    {
+      "Source": "car_details.csv",
+      "count": 3577,
+      "median": 350000.0,
+      "mean": 473912.54207436397,
+      "min": 20000.0,
+      "max": 8900000.0
+    },
+    {
+      "Source": "car_details_v3.csv",
+      "count": 6875,
+      "median": 400000.0,
+      "mean": 517300.9045818182,
+      "min": 29999.0,
+      "max": 10000000.0
+    },
+    {
+      "Source": "car_details_v4.csv",
+      "count": 2054,
+      "median": 825000.0,
+      "mean": 1704201.9975657254,
+      "min": 49000.0,
+      "max": 35000000.0
+    }
+  ],
+  "categorical_tests": [
+    {
+      "feature": "Fuel_Type",
+      "test": "Kruskal-Wallis, unadjusted pooled sources",
+      "groups_n_ge_20": 4,
+      "H": 1621.5608897836694,
+      "p_value": 0.0
+    },
+    {
+      "feature": "Transmission",
+      "test": "Kruskal-Wallis, unadjusted pooled sources",
+      "groups_n_ge_20": 2,
+      "H": 2546.3158214976684,
+      "p_value": 0.0
+    },
+    {
+      "feature": "Seller_Type",
+      "test": "Kruskal-Wallis, unadjusted pooled sources",
+      "groups_n_ge_20": 4,
+      "H": 338.58310627371947,
+      "p_value": 4.4224444979255587e-73
+    }
+  ],
+  "fuel_medians": [
+    {
+      "Fuel_Type": "Diesel",
+      "count": 6629,
+      "mean": 867214.3095489516,
+      "median": 550000.0,
+      "std": 1167184.1371557782
+    },
+    {
+      "Fuel_Type": "CNG",
+      "count": 145,
+      "mean": 343613.7517241379,
+      "median": 325000.0,
+      "std": 175898.5679894228
+    },
+    {
+      "Fuel_Type": "Petrol",
+      "count": 5952,
+      "mean": 511593.9405241936,
+      "median": 325000.0,
+      "std": 1143943.3816076985
+    },
+    {
+      "Fuel_Type": "LPG",
+      "count": 65,
+      "mean": 191476.9076923077,
+      "median": 195000.0,
+      "std": 80206.38790990309
+    }
+  ],
+  "transmission_medians": [
+    {
+      "Transmission": "Automatic",
+      "count": 1855,
+      "mean": 2128905.6285714284,
+      "median": 1350000.0,
+      "std": 2523533.007511652
+    },
+    {
+      "Transmission": "Manual",
+      "count": 10950,
+      "mean": 451157.06337899546,
+      "median": 385000.0,
+      "std": 322790.1688983884
+    }
+  ],
+  "seller_medians": [
+    {
+      "Seller_Type": "Corporate",
+      "count": 57,
+      "mean": 3082684.1403508773,
+      "median": 1925000.0,
+      "std": 3206097.518817149
+    },
+    {
+      "Seller_Type": "Trustmark Dealer",
+      "count": 60,
+      "mean": 775400.0,
+      "median": 672500.0,
+      "std": 443527.01176984876
+    },
+    {
+      "Seller_Type": "Dealer",
+      "count": 1552,
+      "mean": 775644.9297680412,
+      "median": 550000.0,
+      "std": 849931.5819962851
+    },
+    {
+      "Seller_Type": "Individual",
+      "count": 11131,
+      "mean": 670259.3529781691,
+      "median": 409999.0,
+      "std": 1174848.5803708439
+    }
+  ],
+  "owner_medians": [
+    {
+      "Owner": "UnRegistered Car",
+      "count": 21,
+      "mean": 5285333.333333333,
+      "median": 5200000.0,
+      "std": 4530253.495482713
+    },
+    {
+      "Owner": "Test Drive Car",
+      "count": 21,
+      "mean": 1756761.761904762,
+      "median": 1030000.0,
+      "std": 1897778.0070137
+    },
+    {
+      "Owner": "First",
+      "count": 1615,
+      "mean": 1716498.4030959753,
+      "median": 850000.0,
+      "std": 2353083.670365943
+    },
+    {
+      "Owner": "Second",
+      "count": 372,
+      "mean": 1433986.5134408602,
+      "median": 775000.0,
+      "std": 2064288.923929129
+    },
+    {
+      "Owner": "First Owner",
+      "count": 6422,
+      "mean": 598515.3199937714,
+      "median": 490000.0,
+      "std": 579851.3950967579
+    },
+    {
+      "Owner": "Third",
+      "count": 42,
+      "mean": 1981928.5476190476,
+      "median": 399500.0,
+      "std": 4439047.628384126
+    },
+    {
+      "Owner": 0,
+      "count": 288,
+      "mean": 468784.72222222225,
+      "median": 370000.0,
+      "std": 503874.28833165753
+    },
+    {
+      "Owner": "Second Owner",
+      "count": 2941,
+      "mean": 371346.2781366882,
+      "median": 300000.0,
+      "std": 323954.7317045535
+    },
+    {
+      "Owner": "Third Owner",
+      "count": 824,
+      "mean": 275989.81432038837,
+      "median": 210000.0,
+      "std": 236831.08311371374
+    },
+    {
+      "Owner": "Fourth & Above Owner",
+      "count": 244,
+      "mean": 211174.13524590165,
+      "median": 160000.0,
+      "std": 148242.30980517197
+    },
+    {
+      "Owner": 1,
+      "count": 10,
+      "mean": 197000.0,
+      "median": 80000.0,
+      "std": 212696.9675383267
+    }
+  ],
+  "top_makes_v4": [
+    {
+      "Make": "Maruti Suzuki",
+      "count": 440,
+      "median": 525000.0,
+      "q25": 350000.0,
+      "q75": 695000.0,
+      "mean": 534799.9568181818
+    },
+    {
+      "Make": "Hyundai",
+      "count": 349,
+      "median": 595000.0,
+      "q25": 400000.0,
+      "q75": 969999.0,
+      "mean": 723263.5329512894
+    },
+    {
+      "Make": "Mercedes-Benz",
+      "count": 171,
+      "median": 3850000.0,
+      "q25": 2187500.0,
+      "q75": 6100000.0,
+      "mean": 4384859.619883041
+    },
+    {
+      "Make": "Honda",
+      "count": 158,
+      "median": 577500.0,
+      "q25": 406250.0,
+      "q75": 788750.0,
+      "mean": 622107.5696202532
+    },
+    {
+      "Make": "Toyota",
+      "count": 132,
+      "median": 1589500.0,
+      "q25": 851250.0,
+      "q75": 2261250.0,
+      "mean": 1729545.378787879
+    },
+    {
+      "Make": "Audi",
+      "count": 127,
+      "median": 2380000.0,
+      "q25": 1550000.0,
+      "q75": 3275000.0,
+      "mean": 2703133.842519685
+    },
+    {
+      "Make": "BMW",
+      "count": 121,
+      "median": 3550000.0,
+      "q25": 2299000.0,
+      "q75": 4800000.0,
+      "mean": 3768966.9256198346
+    },
+    {
+      "Make": "Mahindra",
+      "count": 119,
+      "median": 955000.0,
+      "q25": 673000.0,
+      "q75": 1475000.0,
+      "mean": 1083478.924369748
+    },
+    {
+      "Make": "Tata",
+      "count": 57,
+      "median": 795000.0,
+      "q25": 484999.0,
+      "q75": 1450000.0,
+      "mean": 990736.7894736842
+    },
+    {
+      "Make": "Volkswagen",
+      "count": 50,
+      "median": 525000.0,
+      "q25": 361250.0,
+      "q75": 753750.0,
+      "mean": 707459.94
+    },
+    {
+      "Make": "Ford",
+      "count": 48,
+      "median": 590000.0,
+      "q25": 442499.75,
+      "q75": 2087500.0,
+      "mean": 1474624.9791666667
+    },
+    {
+      "Make": "Renault",
+      "count": 43,
+      "median": 419000.0,
+      "q25": 319500.0,
+      "q75": 507500.0,
+      "mean": 469581.3023255814
+    },
+    {
+      "Make": "Skoda",
+      "count": 40,
+      "median": 1345000.0,
+      "q25": 782500.0,
+      "q75": 1761249.75,
+      "mean": 1498224.95
+    },
+    {
+      "Make": "Land Rover",
+      "count": 33,
+      "median": 4950000.0,
+      "q25": 3800000.0,
+      "q75": 6500000.0,
+      "mean": 6699333.333333333
+    },
+    {
+      "Make": "Kia",
+      "count": 23,
+      "median": 1499000.0,
+      "q25": 1337500.0,
+      "q75": 1637500.0,
+      "mean": 1569913.043478261
+    },
+    {
+      "Make": "Jeep",
+      "count": 18,
+      "median": 1582500.0,
+      "q25": 1275000.0,
+      "q75": 2181250.0,
+      "mean": 1956888.8333333333
+    },
+    {
+      "Make": "Jaguar",
+      "count": 17,
+      "median": 3350000.0,
+      "q25": 2800000.0,
+      "q75": 4200000.0,
+      "mean": 3564647.0588235296
+    },
+    {
+      "Make": "MG",
+      "count": 17,
+      "median": 1780000.0,
+      "q25": 1725000.0,
+      "q75": 1950000.0,
+      "mean": 2024117.5294117648
+    },
+    {
+      "Make": "Nissan",
+      "count": 16,
+      "median": 470000.0,
+      "q25": 383750.0,
+      "q75": 578750.0,
+      "mean": 482187.5
+    },
+    {
+      "Make": "Volvo",
+      "count": 16,
+      "median": 2025000.0,
+      "q25": 1666249.25,
+      "q75": 4231250.0,
+      "mean": 3090874.8125
+    }
+  ],
+  "engine_corr_n": 8643
+}

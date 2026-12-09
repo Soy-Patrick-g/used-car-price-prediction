@@ -1,0 +1,4 @@
+feature,test,groups_n_ge_20,H,p_value
+Fuel_Type,"Kruskal-Wallis, unadjusted pooled sources",4,1621.5608897836694,0.0
+Transmission,"Kruskal-Wallis, unadjusted pooled sources",2,2546.3158214976684,0.0
+Seller_Type,"Kruskal-Wallis, unadjusted pooled sources",4,338.58310627371947,4.4224444979255587e-73

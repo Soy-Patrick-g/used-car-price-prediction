@@ -1,0 +1,32 @@
+source,feature,category,count,median_price_INR,mean_price_INR
+car_data_301.csv,Fuel_Type,Diesel,58,760000.0,1010275.8620689656
+car_data_301.csv,Fuel_Type,Petrol,239,265000.0,326418.410041841
+car_data_301.csv,Transmission,Automatic,39,575000.0,907179.4871794871
+car_data_301.csv,Transmission,Manual,260,325000.0,391730.76923076925
+car_data_301.csv,Seller_Type,Dealer,193,525000.0,663202.0725388601
+car_data_301.csv,Seller_Type,Individual,106,51500.0,87094.3396226415
+car_details.csv,Fuel_Type,CNG,37,229999.0,273162.08108108107
+car_details.csv,Fuel_Type,Diesel,1800,475000.0,614001.075
+car_details.csv,Fuel_Type,LPG,22,180000.0,171818.13636363635
+car_details.csv,Fuel_Type,Petrol,1717,260000.0,335344.34012813045
+car_details.csv,Transmission,Automatic,312,855000.0,1274955.1057692308
+car_details.csv,Transmission,Manual,3265,325000.0,397365.7488514548
+car_details.csv,Seller_Type,Dealer,712,484999.0,652699.3904494382
+car_details.csv,Seller_Type,Individual,2832,303500.0,424904.02436440677
+car_details.csv,Seller_Type,Trustmark Dealer,33,750000.0,822272.7272727273
+car_details_v3.csv,Fuel_Type,CNG,56,320000.0,300499.9464285714
+car_details_v3.csv,Fuel_Type,Diesel,3723,520000.0,640095.8291700241
+car_details_v3.csv,Fuel_Type,LPG,38,195500.0,200421.05263157896
+car_details_v3.csv,Fuel_Type,Petrol,3058,310000.0,375710.57880967954
+car_details_v3.csv,Transmission,Automatic,581,850000.0,1312240.939759036
+car_details_v3.csv,Transmission,Manual,6294,385000.0,443919.8813155386
+car_details_v3.csv,Seller_Type,Dealer,647,625000.0,944483.7171561051
+car_details_v3.csv,Seller_Type,Individual,6201,390000.0,471855.14497661666
+car_details_v3.csv,Seller_Type,Trustmark Dealer,27,650000.0,718111.1111111111
+car_details_v4.csv,Fuel_Type,CNG,50,395000.0,445380.0
+car_details_v4.csv,Fuel_Type,Diesel,1048,1377500.0,2101039.0753816795
+car_details_v4.csv,Fuel_Type,Petrol,938,595000.0,1324396.537313433
+car_details_v4.csv,Transmission,Automatic,923,2100000.0,2983252.3965330445
+car_details_v4.csv,Transmission,Manual,1131,551000.0,660379.258178603
+car_details_v4.csv,Seller_Type,Corporate,57,1925000.0,3082684.1403508773
+car_details_v4.csv,Seller_Type,Individual,1992,819999.0,1667732.3830321284

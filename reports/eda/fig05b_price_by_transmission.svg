@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540" viewBox="0 0 940 540">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#253247}.title{font-size:19px;font-weight:700}.sub{font-size:12px;fill:#58677a}.axis{font-size:11px;fill:#4e5c6d}.tick{stroke:#dce3ea;stroke-width:1}.grid{stroke:#e8edf2;stroke-width:1}.label{font-size:12px;font-weight:600}.small{font-size:10px;fill:#536274}</style>
+<text x="470.0" y="30" text-anchor="middle" class="title">Selling price by transmission</text>
+<text x="470.0" y="50" text-anchor="middle" class="sub">Top categories by frequency; box summaries shown in log10(INR); individual outliers omitted</text>
+<line x1="100" y1="440.0" x2="915" y2="440.0" class="grid"/><text x="90" y="444.0" text-anchor="end" class="axis">₹50,000</text>
+<line x1="100" y1="351.25" x2="915" y2="351.25" class="grid"/><text x="90" y="355.25" text-anchor="end" class="axis">₹161,927</text>
+<line x1="100" y1="262.5" x2="915" y2="262.5" class="grid"/><text x="90" y="266.5" text-anchor="end" class="axis">₹524,404</text>
+<line x1="100" y1="173.75" x2="915" y2="173.75" class="grid"/><text x="90" y="177.75" text-anchor="end" class="axis">₹1,698,300</text>
+<line x1="100" y1="85.0" x2="915" y2="85.0" class="grid"/><text x="90" y="89.0" text-anchor="end" class="axis">₹5,500,000</text>
+<line x1="303.75" y1="213.74972888917017" x2="303.75" y2="395.60788476879947" stroke="#253247"/>
+<rect x="210.02499999999998" y="252.32942337244995" width="187.45000000000002" height="74.07634065512443" fill="#70a8d0" stroke="#1769aa"/>
+<line x1="210.02499999999998" y1="285.8384759952057" x2="397.475" y2="285.8384759952057" stroke="#172b3e" stroke-width="2"/>
+<text x="303.75" y="460" text-anchor="middle" class="axis">Manual</text>
+<text x="303.75" y="477" text-anchor="middle" class="small">n=10,950</text>
+<line x1="711.25" y1="77.18017347939683" x2="711.25" y2="300.6164229447471" stroke="#253247"/>
+<rect x="617.525" y="138.73518740002442" width="187.45000000000002" height="104.69876691306962" fill="#70a8d0" stroke="#1769aa"/>
+<line x1="617.525" y1="191.08457085655914" x2="804.975" y2="191.08457085655914" stroke="#172b3e" stroke-width="2"/>
+<text x="711.25" y="460" text-anchor="middle" class="axis">Automatic</text>
+<text x="711.25" y="477" text-anchor="middle" class="small">n=1,855</text>
+<text x="507.5" y="520" text-anchor="middle" class="label">Transmission</text>
+</svg>
