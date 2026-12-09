@@ -1,0 +1,28 @@
+{
+  "rows": 12720,
+  "train_rows": 10108,
+  "holdout_rows": 2612,
+  "grouping": "normalized Car_Name",
+  "cv": "5-fold GroupKFold, fixed folds shared by all searches",
+  "primary_metric": "MAE in INR",
+  "search": "RandomizedSearchCV, refit on training partition",
+  "random_seed": 42,
+  "selected_model": "Gradient Boosting Regressor",
+  "selected_parameters": {
+    "regressor__learning_rate": 0.015957084694148364,
+    "regressor__max_depth": 3,
+    "regressor__max_features": 0.75,
+    "regressor__min_samples_leaf": 8,
+    "regressor__min_samples_split": 6,
+    "regressor__n_estimators": 199,
+    "regressor__subsample": 0.6571467271687763
+  },
+  "optional_libraries_available": {
+    "xgboost": false,
+    "optuna": false,
+    "skopt": false
+  },
+  "xgboost": "not searched because xgboost is not installed",
+  "bayesian_optimization": "Optuna and scikit-optimize are not installed; no unverified dependency installed",
+  "holdout_used_for_tuning": false
+}
