@@ -12,13 +12,13 @@ The table is ordered by mean grouped-CV MAE. Holdout metrics are reported for a 
 
 | Rank | Model | CV MAE (INR, mean ± SD) | Holdout MAE | Holdout RMSE | Holdout R² | Fit (s) | Predict (ms/row) |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | Gradient Boosting Regressor | 288,219 ± 31,188 | 285,033 | 927,635 | 0.367 | 7.16 | 0.013 |
-| 2 | Extra Trees Regressor | 295,949 ± 22,455 | 291,178 | 902,005 | 0.402 | 32.39 | 0.049 |
-| 3 | Random Forest Regressor | 301,989 ± 22,200 | 305,726 | 946,707 | 0.341 | 31.12 | 0.075 |
-| 4 | Lasso Regression | 380,259 ± 18,246 | 356,177 | 891,219 | 0.416 | 2.70 | 0.011 |
-| 5 | Ridge Regression | 382,036 ± 17,991 | 357,704 | 888,490 | 0.420 | 0.23 | 0.011 |
-| 6 | Multiple Linear Regression | 386,707 ± 18,716 | 362,467 | 891,137 | 0.416 | 0.11 | 0.010 |
-| 7 | Simple Linear Regression (age only) | 478,270 ± 27,270 | 463,552 | 1,080,441 | 0.142 | 0.02 | 0.004 |
+| 1 | Gradient Boosting Regressor | 288,219 ± 31,188 | 285,033 | 927,635 | 0.367 | 16.56 | 0.024 |
+| 2 | Extra Trees Regressor | 295,949 ± 22,455 | 291,178 | 902,005 | 0.402 | 36.47 | 0.041 |
+| 3 | Random Forest Regressor | 301,989 ± 22,200 | 305,726 | 946,707 | 0.341 | 28.95 | 0.044 |
+| 4 | Lasso Regression | 380,259 ± 18,246 | 356,177 | 891,219 | 0.416 | 1.92 | 0.008 |
+| 5 | Ridge Regression | 382,036 ± 17,991 | 357,704 | 888,490 | 0.420 | 0.10 | 0.008 |
+| 6 | Multiple Linear Regression | 386,707 ± 18,716 | 362,467 | 891,137 | 0.416 | 0.10 | 0.008 |
+| 7 | Simple Linear Regression (age only) | 478,270 ± 27,270 | 463,552 | 1,080,441 | 0.142 | 0.02 | 0.005 |
 
 ## Empirical selection
 

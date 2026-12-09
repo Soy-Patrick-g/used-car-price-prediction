@@ -1,0 +1,67 @@
+{
+  "rows": 12720,
+  "train_rows": 10108,
+  "holdout_rows": 2612,
+  "split": "GroupShuffleSplit 80/20, seed 42, normalized Car_Name groups",
+  "outer_cv": "5-fold GroupKFold",
+  "stack_inner_cv": "3-fold GroupKFold within each outer training fold; final stack uses 5-fold grouped OOF on full training partition",
+  "selection_metric": "Grouped CV MAE in INR",
+  "test_used_for_weighting_or_selection": false,
+  "individual_configs": {
+    "Gradient Boosting Regressor": {
+      "learning_rate": 0.015957084694148364,
+      "max_depth": 3,
+      "max_features": 0.75,
+      "min_samples_leaf": 8,
+      "min_samples_split": 6,
+      "n_estimators": 199,
+      "subsample": 0.6571467271687763
+    },
+    "Extra Trees Regressor": {
+      "max_depth": 24,
+      "max_features": 0.40921304830970556,
+      "min_samples_leaf": 3,
+      "min_samples_split": 8,
+      "n_estimators": 480
+    },
+    "Random Forest Regressor": {
+      "max_depth": 8,
+      "max_features": 0.40919616423534183,
+      "max_samples": 0.6703292642588699,
+      "min_samples_leaf": 8,
+      "min_samples_split": 6,
+      "n_estimators": 249
+    },
+    "Ridge Regression": {
+      "alpha": 987.7700294007914
+    }
+  },
+  "weighted_models": [
+    "Gradient Boosting Regressor",
+    "Extra Trees Regressor",
+    "Random Forest Regressor"
+  ],
+  "weighted_coefficients": {
+    "Gradient Boosting Regressor": 0.3410509551610532,
+    "Extra Trees Regressor": 0.33318359608724313,
+    "Random Forest Regressor": 0.32576544875170366
+  },
+  "hybrid_models": [
+    "Ridge Regression",
+    "Gradient Boosting Regressor"
+  ],
+  "hybrid_coefficients": {
+    "Ridge Regression": 0.43609939064283054,
+    "Gradient Boosting Regressor": 0.5639006093571695
+  },
+  "bagging_best_parameters": {
+    "regressor__estimator__max_depth": 12,
+    "regressor__estimator__min_samples_leaf": 3,
+    "regressor__max_samples": 0.7,
+    "regressor__n_estimators": 80
+  },
+  "bagging_search_seconds": 69.27190879999944,
+  "best_overall_by_cv_mae": "Gradient Boosting Regressor",
+  "best_ensemble_by_cv_mae": "Weighted Ensemble (inverse-CV-MAE)",
+  "ensemble_model_file": "best_ensemble.joblib"
+}

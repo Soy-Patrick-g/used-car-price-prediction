@@ -51,10 +51,10 @@
     "Test_RMSE_INR": 927635.25167791,
     "Test_R2": 0.3672654308001361,
     "Test_MAPE_pct": 39.98403412993605,
-    "CV_Seconds": 21.06188700000166,
-    "Final_Training_Seconds": 7.161439999999857,
-    "Holdout_Predict_Seconds": 0.03463250000095286,
-    "Prediction_ms_per_row": 0.013258996937577665
+    "CV_Seconds": 38.55218070000046,
+    "Final_Training_Seconds": 16.559775800000352,
+    "Holdout_Predict_Seconds": 0.06196499999896332,
+    "Prediction_ms_per_row": 0.023723200612160537
   },
   "model_file": "preprocessed_used_car_price_model.joblib"
 }

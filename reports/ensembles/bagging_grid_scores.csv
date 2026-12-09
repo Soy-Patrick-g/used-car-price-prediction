@@ -1,0 +1,5 @@
+Candidate,CV_MAE_Mean_INR,CV_MAE_SD_INR,Params
+1,299364.29302989814,23150.814129512055,"{""regressor__estimator__max_depth"": 12, ""regressor__estimator__min_samples_leaf"": 3, ""regressor__max_samples"": 0.7, ""regressor__n_estimators"": 40}"
+2,298356.87196282257,24202.485423497354,"{""regressor__estimator__max_depth"": 12, ""regressor__estimator__min_samples_leaf"": 3, ""regressor__max_samples"": 0.7, ""regressor__n_estimators"": 80}"
+3,299012.3521116705,23185.84908256062,"{""regressor__estimator__max_depth"": 12, ""regressor__estimator__min_samples_leaf"": 3, ""regressor__max_samples"": 0.9, ""regressor__n_estimators"": 40}"
+4,298545.84091253387,23061.2106400106,"{""regressor__estimator__max_depth"": 12, ""regressor__estimator__min_samples_leaf"": 3, ""regressor__max_samples"": 0.9, ""regressor__n_estimators"": 80}"
