@@ -1,0 +1,28 @@
+{
+  "selected_model_for_explanation": "Tuned Gradient Boosting Regressor",
+  "comparison_model": "Tuned Extra Trees Regressor",
+  "holdout_rows": 2612,
+  "importance_sample_rows": 800,
+  "individual_row_index": 2,
+  "individual_input": {
+    "Car_Name": "ciaz",
+    "Kms_Driven": "6900",
+    "Fuel_Type": "Petrol",
+    "Seller_Type": "Dealer",
+    "Transmission": "Manual",
+    "Owner": "0",
+    "Vehicle_Age": "9"
+  },
+  "individual_actual_price_INR": 725000.0,
+  "individual_prediction_INR": 507253.1345253636,
+  "prediction_background_mean_INR": 579974.5725525166,
+  "shap_available": true,
+  "shap_note": "Actual TreeSHAP global and local values generated.",
+  "excluded_or_absent_fields": [
+    "Manufacturing year as separate input (Vehicle_Age is used)",
+    "Engine capacity / Engine_CC (not in selected model inputs)",
+    "Make as separate input (Car_Name is the available name field)"
+  ],
+  "caveat": "Permutation and marginal replacement describe model dependence/associations, not causal effects. PDP can be unrealistic for correlated inputs.",
+  "shap_method": "TreeExplainer on fitted GradientBoostingRegressor after fitted feature engineering and preprocessing; 800-row holdout sample"
+}

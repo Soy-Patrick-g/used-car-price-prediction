@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Georgia,serif;fill:#222}</style>
+<text x="450.0" y="28" text-anchor="middle" font-size="18">Tuned Gradient Boosting raw-feature permutation importance</text>
+<text x="260" y="84.4" text-anchor="end" font-size="12">Vehicle_Age</text>
+<rect x="270" y="68.4" width="595.0" height="24.0" fill="#1b9e77"/>
+<text x="871.0" y="84.4" font-size="11">136,061</text>
+<text x="260" y="135.1" text-anchor="end" font-size="12">Transmission</text>
+<rect x="270" y="119.1" width="530.7" height="24.0" fill="#1b9e77"/>
+<text x="806.7" y="135.1" font-size="11">121,364</text>
+<text x="260" y="185.8" text-anchor="end" font-size="12">Fuel_Type</text>
+<rect x="270" y="169.8" width="376.0" height="24.0" fill="#1b9e77"/>
+<text x="652.0" y="185.8" font-size="11">85,972</text>
+<text x="260" y="236.5" text-anchor="end" font-size="12">Kms_Driven</text>
+<rect x="270" y="220.5" width="10.4" height="24.0" fill="#1b9e77"/>
+<text x="286.4" y="236.5" font-size="11">2,382</text>
+<text x="260" y="287.2" text-anchor="end" font-size="12">Seller_Type</text>
+<rect x="270" y="271.2" width="2.3" height="24.0" fill="#1b9e77"/>
+<text x="278.3" y="287.2" font-size="11">527</text>
+<text x="260" y="337.9" text-anchor="end" font-size="12">Owner</text>
+<rect x="270" y="321.9" width="1.5" height="24.0" fill="#1b9e77"/>
+<text x="277.5" y="337.9" font-size="11">342</text>
+<text x="260" y="388.6" text-anchor="end" font-size="12">Car_Name</text>
+<rect x="270" y="372.6" width="0.0" height="24.0" fill="#1b9e77"/>
+<text x="276.0" y="388.6" font-size="11">0</text>
+<text x="450.0" y="448" text-anchor="middle" font-size="13">Increase in MAE after permutation (INR)</text>
+</svg>

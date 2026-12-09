@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470">
+<rect width="100%" height="100%" fill="white"/>
+<text x="400.0" y="28" text-anchor="middle" font-size="18" font-family="Georgia">Gradient Boosting partial dependence: Kms_Driven</text>
+<polyline points="85.0,55.0 120.8,128.2 156.6,182.0 192.4,211.1 228.2,235.4 263.9,255.1 299.7,277.9 335.5,296.9 371.3,321.3 407.1,330.7 442.9,336.7 478.7,348.9 514.5,366.5 550.3,369.4 586.1,376.0 621.8,383.4 657.6,384.8 693.4,391.2 729.2,399.6 765.0,400.0" fill="none" stroke="#1769aa" stroke-width="3"/>
+<text x="400.0" y="455" text-anchor="middle" font-size="13">Kms_Driven</text>
+<text transform="translate(18 235.0) rotate(-90)" text-anchor="middle" font-size="13">Average predicted price (INR)</text>
+</svg>

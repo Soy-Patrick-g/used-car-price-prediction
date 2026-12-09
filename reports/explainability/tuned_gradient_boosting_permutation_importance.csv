@@ -1,0 +1,8 @@
+Model,Feature,MAE_Increase_Mean_INR,MAE_Increase_SD_INR
+Tuned Gradient Boosting,Vehicle_Age,136061.02903453988,6883.812343821554
+Tuned Gradient Boosting,Transmission,121364.26490997034,6053.015597991873
+Tuned Gradient Boosting,Fuel_Type,85972.4359098849,2461.8714972047637
+Tuned Gradient Boosting,Kms_Driven,2382.415722276445,1703.573560111785
+Tuned Gradient Boosting,Seller_Type,526.591343779274,212.28530418427664
+Tuned Gradient Boosting,Owner,341.8398374344455,775.1309052618745
+Tuned Gradient Boosting,Car_Name,0.0,0.0

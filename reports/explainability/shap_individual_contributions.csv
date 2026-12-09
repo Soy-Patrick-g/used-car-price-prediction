@@ -1,0 +1,213 @@
+Feature,Feature_Value,SHAP_Value_INR,Abs_SHAP
+categorical__Fuel_Type_Diesel,0.0,-128391.6171777161,128391.6171777161
+numeric__Vehicle_Age,9.0,101715.00139703542,101715.00139703542
+numeric__Age_Mileage_Interaction,20.353520424396663,72835.10860076497,72835.10860076497
+categorical__Transmission_Automatic,0.0,-54272.76792276595,54272.76792276595
+categorical__Transmission_Manual,1.0,-48660.4552814488,48660.4552814488
+categorical__Fuel_Type_Petrol,1.0,-37472.59646172787,37472.59646172787
+categorical__Seller_Type_Individual,0.0,18251.600928752647,18251.600928752647
+categorical__Car_Name_infrequent_sklearn,0.0,-16898.305285778613,16898.305285778613
+numeric__Owner_Count,0.0,3377.7363369395057,3377.7363369395057
+numeric__Kms_Driven,6900.0,842.5218794743141,842.5218794743141
+categorical__Car_Name_Mahindra XUV500 W10 2WD,0.0,-696.495180587718,696.495180587718
+categorical__Car_Name_Maruti Alto 800 LXI,0.0,583.142647737083,583.142647737083
+categorical__Seller_Type_Corporate,0.0,-322.55374757682574,322.55374757682574
+numeric__Km_Per_Year,766.6666666666666,-297.860616680682,297.860616680682
+categorical__Car_Name_city,0.0,-238.66428989893262,238.66428989893262
+categorical__Car_Name_Toyota Fortuner 3.0 Diesel,0.0,-187.5324889278572,187.5324889278572
+categorical__Car_Name_Toyota Innova 2.5 VX (Diesel) 7 Seater,0.0,-176.47131132382026,176.47131132382026
+categorical__Owner_0 Previous Owners,1.0,-162.53956008857992,162.53956008857992
+categorical__Car_Name_Mahindra XUV500 W6 2WD,0.0,-136.03578156017895,136.03578156017895
+numeric__missingindicator_Owner_Count,0.0,-117.99765662132899,117.99765662132899
+categorical__Car_Name_Mahindra XUV500 W8 2WD,0.0,-103.43669237643344,103.43669237643344
+categorical__Car_Name_Maruti Swift Dzire VDI,0.0,91.55871858922028,91.55871858922028
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 8 Seater,0.0,-82.67169741877599,82.67169741877599
+categorical__Seller_Type_Dealer,1.0,57.869128534242364,57.869128534242364
+categorical__Car_Name_Mahindra XUV500 W8 4WD,0.0,-52.547077394652945,52.547077394652945
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 7 Seater,0.0,-43.74576793518178,43.74576793518178
+categorical__Owner_UnRegistered Car,0.0,-33.718500264781504,33.718500264781504
+categorical__Car_Name_BMW 5-Series 520d Luxury Line [2017-2019],0.0,-33.67565844624855,33.67565844624855
+categorical__Car_Name_Maruti Alto 800 VXI,0.0,17.510473240156188,17.510473240156188
+categorical__Car_Name_corolla altis,0.0,-17.148743649315918,17.148743649315918
+categorical__Car_Name_BMW X1 sDrive20d xLine,0.0,-14.45206597439984,14.45206597439984
+categorical__Car_Name_Toyota Fortuner 2.8 4x2 AT [2016-2020],0.0,-12.182498950093159,12.182498950093159
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 8 Seater BS IV,0.0,-10.512263839128636,10.512263839128636
+categorical__Car_Name_Audi A6 35 TDI Matrix,0.0,-6.719761445562487,6.719761445562487
+categorical__Car_Name_Toyota Innova 2.5 V Diesel 7-seater,0.0,-3.6074956664492253,3.6074956664492253
+categorical__Car_Name_Toyota Innova 2.5 V Diesel 8-seater,0.0,-2.515425157907174,2.515425157907174
+categorical__Fuel_Type_CNG,0.0,2.089704847764433,2.089704847764433
+categorical__Owner_1 Previous Owner,0.0,0.49968778747334763,0.49968778747334763
+categorical__Car_Name_Ford Figo Diesel Titanium,0.0,0.0,0.0
+categorical__Car_Name_Honda Amaze VX i-DTEC,0.0,0.0,0.0
+categorical__Car_Name_Honda City 1.5 V AT,0.0,0.0,0.0
+categorical__Car_Name_Ford Figo Diesel LXI,0.0,0.0,0.0
+categorical__Car_Name_Honda Amaze S i-Dtech,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Santro Xing GL Plus,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Santro Xing GLS,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Santro Xing XG,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Verna 1.6 SX,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Verna 1.6 SX CRDi (O),0.0,0.0,0.0
+categorical__Car_Name_Hyundai Verna CRDi SX,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Verna CRDi SX ABS,0.0,0.0,0.0
+categorical__Car_Name_Hyundai EON Era Plus,0.0,0.0,0.0
+categorical__Car_Name_Hyundai EON Magna Plus,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i10 Era,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Xcent 1.2 VTVT S,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i10 Magna 1.2 iTech SE,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i10 Sportz,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 1.2 Asta,0.0,0.0,0.0
+categorical__Car_Name_Honda City 1.5 V MT,0.0,0.0,0.0
+categorical__Car_Name_Honda Brio S MT,0.0,0.0,0.0
+categorical__Car_Name_Honda City 1.5 S MT,0.0,0.0,0.0
+categorical__Car_Name_Honda City V MT,0.0,0.0,0.0
+categorical__Car_Name_Honda City i VTEC V,0.0,0.0,0.0
+categorical__Car_Name_Honda WR-V i-DTEC VX,0.0,0.0,0.0
+categorical__Car_Name_Honda WR-V i-VTEC VX,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Accent Executive,0.0,0.0,0.0
+categorical__Car_Name_Hyundai EON 1.0 Era Plus,0.0,0.0,0.0
+categorical__Car_Name_Honda City 2017-2020 GXi,0.0,0.0,0.0
+categorical__Car_Name_Honda City V,0.0,0.0,0.0
+categorical__Car_Name_Hyundai EON Sportz,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Grand i10 1.2 Kappa Asta,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Grand i10 1.2 Kappa Magna AT,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Grand i10 Asta,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Grand i10 CRDi Sportz,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Grand i10 Magna,0.0,0.0,0.0
+categorical__Car_Name_Hyundai Grand i10 Sportz,0.0,0.0,0.0
+categorical__Car_Name_Chevrolet Beat Diesel LS,0.0,0.0,0.0
+categorical__Car_Name_Chevrolet Spark 1.0 LT,0.0,0.0,0.0
+categorical__Car_Name_Ford EcoSport 1.5 Diesel Titanium BSIV,0.0,0.0,0.0
+categorical__Car_Name_Ford Ecosport 1.5 DV5 MT Titanium,0.0,0.0,0.0
+categorical__Car_Name_Ford Endeavour 3.2 Titanium AT 4X4,0.0,0.0,0.0
+categorical__Car_Name_Ford Fiesta Classic 1.4 Duratorq CLXI,0.0,0.0,0.0
+categorical__Car_Name_Ford Figo Aspire 1.5 TDCi Titanium,0.0,0.0,0.0
+categorical__Car_Name_Chevrolet Beat LS,0.0,0.0,0.0
+categorical__Car_Name_Chevrolet Spark 1.0 LS,0.0,0.0,0.0
+categorical__Car_Name_Mahindra TUV 300 mHAWK100 T8,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Thar CRDe,0.0,0.0,0.0
+categorical__Car_Name_Mahindra TUV 300 T6 Plus,0.0,0.0,0.0
+categorical__Car_Name_Mahindra TUV 300 T8,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Scorpio M2DI,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Scorpio EX,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Bolero SLX,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Scorpio 1.99 S10,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Bolero 2011-2019 ZLX,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Bolero 2011-2019 SLX,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Bolero Power Plus SLX,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Bolero DI,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Bolero 2011-2019 SLE,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 Sportz 1.4 CRDi,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 Magna 1.4 CRDi (Diesel),0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 Sportz 1.2,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 1.2 Spotz,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 1.2 Sportz,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 Asta 1.4 CRDi,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 Asta 1.2,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 Active 1.2 SX,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 Active 1.2 S,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 1.4 CRDi Asta,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 1.4 Asta Option,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i10 Sportz 1.2,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i10 Sportz 1.1L,0.0,0.0,0.0
+categorical__Car_Name_Hyundai i20 1.2 Asta Option,0.0,0.0,0.0
+categorical__Car_Name_Maruti Alto K10 LXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Alto K10 2010-2014 VXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti 800 AC,0.0,0.0,0.0
+categorical__Car_Name_Maruti A-Star Vxi,0.0,0.0,0.0
+categorical__Car_Name_Mahindra Xylo D2,0.0,0.0,0.0
+categorical__Car_Name_Maruti Ritz VDi,0.0,0.0,0.0
+categorical__Car_Name_Maruti Ritz VXi,0.0,0.0,0.0
+categorical__Car_Name_Maruti Suzuki Swift VXi,0.0,0.0,0.0
+categorical__Car_Name_Maruti Suzuki Swift DZire VXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Suzuki Swift VXi [2014-2017],0.0,0.0,0.0
+categorical__Car_Name_Maruti Swift Dzire LDI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Swift Dzire LDi,0.0,0.0,0.0
+categorical__Car_Name_Maruti Swift Dzire VDi,0.0,0.0,0.0
+categorical__Car_Name_Maruti Swift Dzire VXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Swift Dzire VXi,0.0,0.0,0.0
+categorical__Car_Name_Maruti Alto LX,0.0,0.0,0.0
+categorical__Car_Name_Maruti Alto LX BSIII,0.0,0.0,0.0
+categorical__Car_Name_Maruti Baleno Alpha 1.2,0.0,0.0,0.0
+categorical__Car_Name_Maruti Baleno Alpha 1.3,0.0,0.0,0.0
+categorical__Car_Name_Maruti Baleno Delta 1.2,0.0,0.0,0.0
+categorical__Car_Name_Maruti 800 Std,0.0,0.0,0.0
+categorical__Car_Name_Maruti Celerio VXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Celerio ZXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Ciaz ZDi Plus SHVS,0.0,0.0,0.0
+categorical__Car_Name_Maruti Eeco 5 Seater AC BSIV,0.0,0.0,0.0
+categorical__Car_Name_Maruti Eeco 7 Seater Standard BSIV,0.0,0.0,0.0
+categorical__Car_Name_Maruti Eeco CNG 5 Seater AC BSIV,0.0,0.0,0.0
+categorical__Car_Name_Maruti Ertiga SHVS VDI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Ertiga SHVS ZDI Plus,0.0,0.0,0.0
+categorical__Car_Name_Maruti Ertiga VDI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Ertiga VXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Ertiga ZDI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Omni E 8 Str STD,0.0,0.0,0.0
+categorical__Car_Name_Maruti Omni E MPI STD BS IV,0.0,0.0,0.0
+categorical__Car_Name_Maruti Omni MPI STD BSIV,0.0,0.0,0.0
+categorical__Car_Name_Maruti Ritz LDi,0.0,0.0,0.0
+categorical__Car_Name_Maruti Baleno Zeta 1.2,0.0,0.0,0.0
+categorical__Car_Name_Renault Duster 110PS Diesel RxZ,0.0,0.0,0.0
+categorical__Car_Name_Nissan Terrano XL 85 PS,0.0,0.0,0.0
+categorical__Car_Name_Nissan Sunny XL,0.0,0.0,0.0
+categorical__Car_Name_Maruti Zen LXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Zen LX,0.0,0.0,0.0
+categorical__Car_Name_Maruti Wagon R VXI BSIII,0.0,0.0,0.0
+categorical__Car_Name_Maruti Wagon R VXI BS IV,0.0,0.0,0.0
+categorical__Car_Name_Maruti Wagon R VXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Wagon R Stingray VXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Wagon R LXI Minor,0.0,0.0,0.0
+categorical__Car_Name_Maruti Wagon R LXI CNG,0.0,0.0,0.0
+categorical__Car_Name_Maruti Wagon R LXI BS IV,0.0,0.0,0.0
+categorical__Car_Name_Maruti Wagon R LX Minor,0.0,0.0,0.0
+categorical__Car_Name_Maruti Wagon R AMT VXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Vitara Brezza ZDi Plus,0.0,0.0,0.0
+categorical__Car_Name_Maruti Vitara Brezza ZDi,0.0,0.0,0.0
+categorical__Car_Name_Maruti Vitara Brezza VDi Option,0.0,0.0,0.0
+categorical__Car_Name_Maruti Swift ZDi,0.0,0.0,0.0
+categorical__Car_Name_Maruti Swift Vdi BSIII,0.0,0.0,0.0
+categorical__Car_Name_Maruti Swift VXI Optional,0.0,0.0,0.0
+categorical__Car_Name_Maruti Swift VXI,0.0,0.0,0.0
+categorical__Car_Name_Maruti Swift VDI BSIV,0.0,0.0,0.0
+categorical__Car_Name_Renault KWID RXL,0.0,0.0,0.0
+categorical__Car_Name_Renault Duster 85PS Diesel RxE,0.0,0.0,0.0
+categorical__Car_Name_Tata Indica V2 DLS TC,0.0,0.0,0.0
+categorical__Car_Name_Tata Indica Vista Aqua 1.4 TDI,0.0,0.0,0.0
+categorical__Car_Name_Tata Indica Vista Quadrajet LS,0.0,0.0,0.0
+categorical__Car_Name_Tata Indica Vista Quadrajet VX,0.0,0.0,0.0
+categorical__Car_Name_Tata Indica Vista TDI LS,0.0,0.0,0.0
+categorical__Car_Name_Renault Duster 85PS Diesel RxL,0.0,0.0,0.0
+categorical__Car_Name_Renault Duster 85PS Diesel RxL Optional,0.0,0.0,0.0
+categorical__Car_Name_Renault KWID 1.0 RXT Optional,0.0,0.0,0.0
+categorical__Car_Name_Toyota Etios Liva GD,0.0,0.0,0.0
+categorical__Car_Name_Tata Tiago 1.2 Revotron XZ,0.0,0.0,0.0
+categorical__Car_Name_Tata Zest Revotron 1.2 XT,0.0,0.0,0.0
+categorical__Car_Name_Toyota Etios GD,0.0,0.0,0.0
+categorical__Car_Name_Tata Safari Storme EX,0.0,0.0,0.0
+categorical__Car_Name_Tata Indigo TDI,0.0,0.0,0.0
+categorical__Car_Name_Tata Manza Aura (ABS) Quadrajet BS IV,0.0,0.0,0.0
+categorical__Car_Name_Tata Nexon 1.2 Revotron XM,0.0,0.0,0.0
+categorical__Car_Name_Tata Indigo LS,0.0,0.0,0.0
+categorical__Car_Name_Tata Indigo CS eLX BS IV,0.0,0.0,0.0
+categorical__Car_Name_Tata Indigo CS LX (TDI) BS III,0.0,0.0,0.0
+categorical__Car_Name_Tata Indigo LX,0.0,0.0,0.0
+categorical__Car_Name_Tata Indigo CS LS (TDI) BS-III,0.0,0.0,0.0
+categorical__Car_Name_Tata Indica Vista TDI LX,0.0,0.0,0.0
+categorical__Car_Name_Tata Indica Vista Terra 1.4 TDI,0.0,0.0,0.0
+categorical__Car_Name_Tata Indigo CR4,0.0,0.0,0.0
+categorical__Car_Name_Tata Indica GLS BS IV,0.0,0.0,0.0
+categorical__Car_Name_Renault KWID RXT Optional,0.0,0.0,0.0
+categorical__Car_Name_Renault KWID RXT,0.0,0.0,0.0
+categorical__Car_Name_fortuner,0.0,0.0,0.0
+categorical__Car_Name_Volkswagen Polo Diesel Highline 1.2L,0.0,0.0,0.0
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 7 Seater BS IV,0.0,0.0,0.0
+categorical__Car_Name_Volkswagen Vento Diesel Highline,0.0,0.0,0.0
+categorical__Car_Name_Volkswagen Polo Diesel Trendline 1.2L,0.0,0.0,0.0
+categorical__Car_Name_verna,0.0,0.0,0.0
+categorical__Seller_Type_Trustmark Dealer,0.0,0.0,0.0
+categorical__Fuel_Type_LPG,0.0,0.0,0.0
+categorical__Fuel_Type_infrequent_sklearn,0.0,0.0,0.0
+categorical__Seller_Type_infrequent_sklearn,0.0,0.0,0.0
+categorical__Owner_2 Previous Owners,0.0,0.0,0.0
+categorical__Owner_3+ Previous Owners,0.0,0.0,0.0
+categorical__Owner_Test Drive Car,0.0,0.0,0.0
