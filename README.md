@@ -45,3 +45,13 @@ Run training before launching the app so the model and metadata files exist. The
 ## Limitations
 
 The sources differ in coverage, collection context, and feature availability. Grouped holdout metrics reduce leakage between rows with the same normalized vehicle name, but do not establish performance on a new region, later time period, or unseen source. Treat estimates as experimental until validated against representative, recent transactions from the intended market.
+
+## Application features
+
+The Streamlit app loads fitted artifacts once per process through `model_registry.py`; prediction requests do not train models. `prediction_service.py` validates specifications, predicts with the selected, tuned Gradient Boosting, and weighted ensemble artifacts, and creates per-prediction TreeSHAP contributions. Input fields match the model schema: vehicle name, manufacturing year (converted to age), mileage, fuel type, seller type, transmission, and owner count. Engine capacity is not used by the selected model.
+
+The Results view compares model estimates and labels the prediction spread as model disagreement rather than a calibrated interval. Ghana cedi conversion uses a predefined INR-to-GHS reference rate of 0.1289, checked against Wise on 9 December 2026. The source and rate date are shown beside the converted estimate; it is a mid-market reference, not a transaction quote. The Market & models view presents saved grouped-CV/holdout metrics and existing SHAP/PDP artifacts. Holdout metrics are development results because this set was previously used during model selection.
+
+## Interface direction
+
+The Streamlit interface uses a charcoal and racing-orange visual system with a compact automotive valuation flow, SVG identity/empty-state artwork, model comparison, and explainability. Ghana cedi values use the dated INR→GHS reference shown in the app; they are informational conversions, not live market quotes.
