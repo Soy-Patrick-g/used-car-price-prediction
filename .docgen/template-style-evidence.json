@@ -1,0 +1,171 @@
+{
+  "input": "C:\\Users\\Gyening Patrick N\\Documents\\AutoPredict_Project_Documentation.docx",
+  "fonts_by_char_count": {
+    "Aptos": 7957,
+    "Aptos Display": 43
+  },
+  "direct_run_formatting_runs": 402,
+  "direct_paragraph_formatting_paragraphs": 427,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 1,
+      "text": "AUTOPREDICT",
+      "style": "Normal"
+    },
+    {
+      "para_index": 2,
+      "text": "USED-CAR PRICE\nPREDICTION SYSTEM",
+      "style": "Normal"
+    },
+    {
+      "para_index": 206,
+      "text": "Q. What type of machine-learning problem is this?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 208,
+      "text": "Q. Why is regression suitable?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 210,
+      "text": "Q. Why combine two datasets?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 212,
+      "text": "Q. Why was Present_Price excluded?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 214,
+      "text": "Q. What is Vehicle_Age?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 216,
+      "text": "Q. Why use one-hot encoding?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 218,
+      "text": "Q. What is a Pipeline?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 220,
+      "text": "Q. Why compare four algorithms?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 222,
+      "text": "Q. Why select Random Forest if Gradient Boosting has a higher R\u00b2?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 224,
+      "text": "Q. What does MAE of about \u20b9157,151 mean?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 226,
+      "text": "Q. Does R\u00b2 = 0.4173 mean 41.73% accuracy?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 228,
+      "text": "Q. What does feature importance tell us?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 230,
+      "text": "Q. Can the model predict Ghanaian car prices?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 232,
+      "text": "Q. Why save the model as a Joblib file?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 234,
+      "text": "Q. Why use Streamlit?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 236,
+      "text": "Q. What is the role of GitHub?",
+      "style": "Normal"
+    },
+    {
+      "para_index": 253,
+      "text": "END OF DOCUMENT",
+      "style": "Normal"
+    },
+    {
+      "para_index": 255,
+      "text": "Item",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": "AUTOPREDICT",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "text": "USED-CAR PRICE\nPREDICTION SYSTEM",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "text": "A practical guide to the data, machine-learning workflow,\ntrained model, Streamlit application and deployment",
+        "style": "Normal"
+      },
+      {
+        "para_index": 7,
+        "text": "Prepared: 23 November 2026",
+        "style": "Normal"
+      },
+      {
+        "para_index": 16,
+        "text": "For a project presentation: read Sections 1\u20137, then use the key-results and viva-preparation sections.",
+        "style": "List Bullet"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 1,
+        "run_text": "AUTOPREDICT",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "run_text": "USED-CAR PRICE\nPREDICTION SYSTEM",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "Project Documentation and Technical Reference Guide",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "run_text": "A practical guide to the data, machine-learning workflow,\ntrained model, Streaml",
+        "style": "Normal"
+      },
+      {
+        "para_index": 7,
+        "run_text": "Prepared: 23 November 2026",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}
