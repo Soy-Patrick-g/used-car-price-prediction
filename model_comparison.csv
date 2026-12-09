@@ -1,4 +1,0 @@
-Model,CV_MAE,Test_MAE,Test_MSE,Test_RMSE,Test_R2,Best_Params
-Extra Trees,264443.5967818204,282900.38347645313,1302430051871.7942,1141240.575808534,0.28461319994006995,"{""regressor__max_depth"": 20, ""regressor__max_features"": 0.7, ""regressor__min_samples_leaf"": 1, ""regressor__n_estimators"": 300}"
-Random Forest,269809.6817333083,284456.8919710081,1253815433595.0732,1119739.0024443523,0.3113157903441661,"{""regressor__max_depth"": 20, ""regressor__max_features"": 0.7, ""regressor__min_samples_leaf"": 1, ""regressor__n_estimators"": 500}"
-Ridge Regression,368601.0847704882,395278.89801896666,1275093565349.8196,1129200.4097368277,0.2996283338351543,"{""regressor__alpha"": 100.0}"

@@ -1,0 +1,305 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{array}
+\usepackage{multirow}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Predictive Modeling of Used Car Prices Using Multiple Regression and Ensemble Regressors: A Grouped Evaluation and Explainability Study}
+
+\author{\IEEEauthorblockN{Author information to be supplied}
+\IEEEauthorblockA{Affiliation and contact information to be supplied}}
+
+\maketitle
+
+\begin{abstract}
+Used-car valuation is a heterogeneous regression problem: vehicle age, mileage, identity, and transaction context jointly influence observed prices, while listing data can differ in coverage and quality. This study analyzes four supplied Indian used-car datasets. After unit harmonization, exact core-record deduplication, and removal of 85 two-wheelers from the passenger-car modeling cohort, the study models 12,720 records. A leakage-aware Scikit-learn pipeline derives vehicle age, annual mileage, an age--mileage interaction, and normalized owner count; imputers, category encoders, and scalers are fitted within training folds. Seven individual regressors are compared, followed by randomized hyperparameter search and five ensemble strategies. Evaluation uses a fixed 80/20 grouped development split and five-fold GroupKFold by normalized vehicle name. Tuned Gradient Boosting has the lowest grouped cross-validation mean absolute error (MAE), INR 279,198 (SD INR 32,471). On the repeatedly consulted development holdout, an inverse-cross-validation-MAE weighted ensemble has MAE INR 278,247, root mean squared error (RMSE) INR 869,486, and $R^2=0.444$; tuned Gradient Boosting has holdout MAE INR 280,762. A paired group bootstrap does not distinguish their MAE on this holdout (95\% interval for ensemble-minus-boosting difference: INR $[-11,715, 6,900]$). TreeSHAP and permutation analysis indicate that age, transmission, and fuel features are influential to model behavior. Results support a reproducible comparison on the available cohort, but not a market-wide valuation claim: the holdout was reused during development, the source datasets differ, errors increase with price, and the model has not been externally validated.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Used-car valuation, regression, ensemble learning, grouped cross-validation, feature engineering, SHAP, model evaluation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Used vehicles vary in age, mileage, make, trim, ownership, and condition. A consistent data-driven estimate can help buyers compare asking prices, help sellers set a defensible range, and help marketplaces triage listings. Such estimates remain conditional on the observed market and available inputs; they are neither causal estimates of feature premiums nor guaranteed transaction prices.
+
+This work addresses supervised regression of an observed listing price from vehicle information. The implemented workflow analyzes four supplied data files, standardizes units, defines a passenger-car cohort, places learned preprocessing inside model pipelines, groups train/validation partitions by vehicle-name identity, tunes several model families, evaluates ensembles, and adds post-hoc model explanations.
+
+The study asks: (1) how do linear and tree regressors compare under a shared group-aware evaluation; (2) do tuning and ensembles produce repeatable validation gains; and (3) which available inputs influence the selected model's predictions? Contributions are an auditable preprocessing/model workflow, evidence-grounded comparisons with uncertainty caveats, and an explanation of model behavior. The data represent Indian listings priced in Indian rupees (INR); no claim is made that the model estimates Ghana-market values.
+
+\section{Related Works and Literature Review}
+Used-car valuation research has compared statistical regression and nonlinear methods, with results depending on the selected dataset, target scale, vehicle coverage, and validation design. Muti and Y\i ld\i z examine linear regression for used-car price prediction \cite{muti2023}. Fayyaz \textit{et al.} study feature engineering and multiple machine-learning models for heterogeneous pre-owned cars \cite{fayyaz2025}, while Dutulescu \textit{et al.} investigate data-driven car-price quotes with multimodal and deep-learning methods across market datasets \cite{dutulescu2023}. These studies motivate feature-aware and market-aware evaluation, but their reported scores are not directly comparable with this work because the samples, targets, units, and validation procedures differ.
+
+Linear regression provides an interpretable baseline. Ridge and Lasso regularize the coefficient vector to stabilize estimation and, for Lasso, induce sparsity. Bagging averages models fitted to bootstrap samples and is most useful for unstable learners \cite{breiman1996}. Random forests combine randomized tree predictors \cite{breiman2001}; extremely randomized trees add stronger split randomization. Gradient boosting constructs a stagewise additive predictor by optimizing a loss through functional gradients \cite{friedman2001}. Stacked generalization trains a second-level learner on out-of-fold predictions \cite{wolpert1992}. These methods offer different bias--variance and computation trade-offs; model complexity alone does not establish predictive superiority.
+
+For interpretation, SHAP attributes predictions using additive Shapley-value explanations \cite{lundberg2017}. Permutation importance measures model reliance by the loss increase after shuffling a feature, while partial-dependence curves summarize average model response under feature interventions. Scikit-learn pipelines and grouped cross-validation are used to keep learned transformations within training folds and prevent rows sharing a group from appearing on both sides of a fold \cite{pedregosa2011,sklearnpitfalls}.
+
+\section{Materials and Methodology}
+\subsection{Data Sources and Cohort Construction}
+Four CSV files were included: a 301-row source, a 4,340-row source, an 8,128-row specification-rich source, and a 2,059-row source with explicit make and technical fields. Their feature counts are 9, 8, 13, and 20, respectively. The 301-row file stores selling price in lakh INR; this target was multiplied by 100,000 to harmonize it to INR. The remaining sources report INR values. The harmonization retained shared core fields, required nonmissing vehicle name, year, price, mileage, fuel, seller, transmission, and owner, constrained years to 1980--2026, required positive prices and nonnegative mileage, and removed exact repeated core records. Of 14,828 combined raw rows, 12,805 remained after exact core deduplication. The modeling cohort excludes 85 two-wheelers found in the 301-row source, leaving 12,720 passenger-car records.
+
+\begin{table*}[t]
+\caption{SOURCE PROFILE AND COHORT COUNTS}
+\label{tab:data}
+\centering\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Source & Rows & Fields & Missing cells & Duplicates\\
+\midrule
+car\_data\_301 & 301 & 9 & 0 & 2\\
+car\_details & 4,340 & 8 & 0 & 763\\
+car\_details\_v3 & 8,128 & 13 & 1,100 & 1,202\\
+car\_details\_v4 & 2,059 & 20 & 745 & 0\\
+\midrule
+Combined raw & 14,828 & -- & -- & --\\
+Harmonized/deduplicated & 12,805 & -- & -- & 2,023 removed\\
+Passenger-car modeling cohort & 12,720 & 7 inputs + target & -- & 85 two-wheelers excluded\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Variables, Data Quality, and Exploratory Analysis}
+The target is observed selling price in INR. The model receives seven raw inputs: vehicle name, vehicle age, kilometres driven, fuel type, seller type, transmission, and owner label. The harmonized EDA also parses engine capacity (available on 8,643/12,805 rows, 67.5\%) and manufacturer (explicit only in v4); neither is in the core model's feature schema. The target's median is INR 434,999, its mean is INR 694,205, its range is INR 10,000--35,000,000, and its skewness is 9.34. The upper extreme includes identifiable luxury vehicles (e.g., Ferrari 488 GTB and Lamborghini Huracan), and is not automatically deleted as an error. Three records exceed 1,000,000 km and one record has zero km; these are review candidates. No accepted core row has nonpositive price, negative mileage, or year outside the accepted range.
+
+\begin{table}[t]
+\caption{CORE MODEL FEATURE DEFINITIONS}
+\label{tab:features}
+\centering\scriptsize
+\begin{tabular}{lp{5.3cm}}
+\toprule
+Input & Meaning and modeling treatment\\
+\midrule
+Car\_Name & Combined vehicle make/model/trim text; nominal, 3,581 observed levels in the harmonized EDA\\
+Vehicle\_Age & Reference year 2026 minus manufacture year; numeric\\
+Kms\_Driven & Reported odometer distance; numeric, skewed\\
+Fuel\_Type & Nine recorded labels (including petrol, diesel, CNG, LPG, and hybrids); nominal\\
+Seller\_Type & Five recorded labels; nominal\\
+Transmission & Manual or automatic; nominal\\
+Owner & Fourteen raw owner labels; aliases mapped to nominal group and recognized count\\
+Price\_INR & Observed selling price; continuous target, INR\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Age has a pooled Spearman correlation of $\rho=-0.697$ with price ($n=12,805$); mileage has $\rho=-0.300$ ($n=12,805$). Engine capacity is positively associated with price ($\rho=0.554$, $n=8,643$), but is missing by source and correlates with vehicle mix. In the v4 subset, manufacturer medians differ substantially (e.g., INR 3.85M for Mercedes-Benz, INR 3.55M for BMW, and INR 0.525M for Maruti Suzuki); these are unadjusted and reflect trim, age, and source composition as well as make. Automatic and diesel listings also have higher pooled medians than manual and petrol listings. Kruskal--Wallis tests were significant for tested categorical features, but those pooled tests are unadjusted, highly sample-size sensitive, and not causal evidence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_price_distribution.pdf}
+\caption{Observed price distributions by source; the logarithmic price scale shows the right-skewed distributions and source composition differences.}
+\label{fig:price}
+\end{figure}
+
+Source composition is an important comparability risk: v4 has a higher price median than other sources. The `Present\_Price' field occurs only in the 301-row source and is omitted from the pooled model because of structural unavailability and prediction-time/leakage concerns. Source identity is retained for analysis but excluded as a predictor because it can encode collection process and market composition. Exact duplicates are removed before splitting; near duplicates may remain. Listing dates, location-normalized transaction context, accident history, service records, and condition grades are unavailable.
+
+\subsection{Preprocessing and Feature Engineering}
+The deterministic feature transformer computes vehicle age as $2026-\text{Year}$ when age is not already supplied, clips negative age and odometer values to zero for robustness, canonicalizes text labels, maps owner labels to a normalized categorical group, and creates an ordinal owner count for recognized levels. Special test-drive and unregistered owner labels remain categorical and are not forced onto the count scale. It derives annual mileage as
+\begin{equation}
+K_i^{\mathrm{yr}}=\frac{K_i}{\max(A_i,1)},
+\label{eq:annual}
+\end{equation}
+where $K_i$ is odometer distance and $A_i$ is vehicle age. It also derives the log interaction
+\begin{equation}
+I_i=\log(1+A_i)\log(1+K_i).
+\label{eq:interaction}
+\end{equation}
+The selected core model does not use engine capacity or a standalone manufacturer field. An optional specification-rich branch exists for analyses, but cross-source core-model comparisons use the seven-input schema. Categorical text handling trims blanks and maps missing values to ``Unknown''; it does not semantically merge every fuel synonym across sources, so the nine observed fuel labels and heterogeneous owner labels remain a source-harmonization limitation.
+
+All learned preprocessing is composed with the estimator in a Scikit-learn pipeline. Numeric fallback imputation uses training-fitted medians and missingness indicators; categorical fallback imputation uses the most frequent training category. Nominal fields use one-hot encoding with unknown-category handling and minimum category frequency 10. Recognized owner count retains its semantic order. Linear algorithms use $\log(1+x)$ for skewed mileage variables and standard scaling; tree algorithms retain unscaled numeric values. Since core inputs were complete in the accepted snapshot, the imputers provide robustness rather than correcting observed core missingness. Outlier flags are retained for audit and no IQR-based deletion/clipping is applied.
+
+\subsection{Regression Algorithms}
+For observations $(\mathbf{x}_i,y_i)$ with $p$ transformed predictors, ordinary least squares minimizes residual sum of squares:
+\begin{equation}
+\hat{\boldsymbol\beta}_{\mathrm{OLS}}=\arg\min_{\boldsymbol\beta}\sum_{i=1}^{n}(y_i-\beta_0-\mathbf{x}_i^\top\boldsymbol\beta)^2.
+\label{eq:ols}
+\end{equation}
+The simple linear baseline restricts the predictor to age alone; multiple linear regression uses the full engineered/encoded feature set. Ridge and Lasso use the objectives
+\begin{equation}
+\begin{aligned}
+\hat{\boldsymbol\beta}_{R}&=\arg\min_{\boldsymbol\beta}\left[\sum_i(y_i-\hat{y}_i)^2+\lambda\|\boldsymbol\beta\|_2^2\right],\\
+\hat{\boldsymbol\beta}_{L}&=\arg\min_{\boldsymbol\beta}\left[\sum_i(y_i-\hat{y}_i)^2+\lambda\|\boldsymbol\beta\|_1\right].
+\end{aligned}
+\label{eq:regularized}
+\end{equation}
+Regularization is useful in the sparse one-hot design, where correlated indicators and many parameters can destabilize least squares.
+
+Random Forest and Extra Trees average regression-tree outputs, $\hat f(\mathbf{x})=B^{-1}\sum_{b=1}^{B}T_b(\mathbf{x})$, using bootstrap/subsample and randomized feature/split mechanisms to capture nonlinearities. Gradient Boosting builds a sequence of shallow trees, $F_M(\mathbf{x})=F_0(\mathbf{x})+\sum_{m=1}^{M}\nu h_m(\mathbf{x})$, where each stage approximates the negative loss gradient and $\nu$ is the learning rate. The initial comparison also includes an age-only simple regression and multiple linear regression.
+
+\subsection{Optimization and Ensemble Learning}
+RandomizedSearchCV searches logarithmic Ridge/Lasso regularization values and tree ensemble parameters such as estimator count, depth, minimum split/leaf sizes, feature fraction, subsample fraction, and boosting learning rate. All searches use five-fold GroupKFold and negative MAE (equivalently, minimum MAE in INR); parameter preprocessing remains inside each pipeline. Search budgets were bounded: 24 Ridge, 12 Lasso, 2 Random Forest, 2 Extra Trees, and 4 Gradient Boosting candidates, each over five folds. Optuna, scikit-optimize, and XGBoost were unavailable in the experiment environment and were not run.
+
+For predictions $\hat y_{im}$ from $M$ base models, equal voting averages predictions; the validation-weighted ensemble uses a convex combination $\hat y_i=\sum_{m=1}^{M}w_m\hat y_{im}$, with $w_m\propto 1/\mathrm{CVMAE}_m$ from training-only grouped CV. The hybrid combines Ridge and Gradient Boosting with CV-derived weights. Bagging aggregates bootstrap trees. Stacking fits Ridge to out-of-fold predictions from Ridge and Gradient Boosting; nested group-aware OOF predictions are generated within each outer fold for the reported CV procedure.
+
+\subsection{Evaluation Protocol and Metrics}
+An 80/20 GroupShuffleSplit (random state 42) grouped normalized vehicle names into 10,108 training rows and 2,612 holdout rows. The training partition uses five-fold GroupKFold with the same group definition. Thus, the held-out evaluation asks how well the model predicts listings whose normalized name group is absent from training, rather than repeated rows of familiar names. However, the holdout was inspected during earlier model comparison and optimization; all holdout scores are therefore development diagnostics, not a final untouched-test estimate.
+
+For actual prices $y_i$ and predictions $\hat y_i$, the study reports MAE $=n^{-1}\sum_i|y_i-\hat y_i|$, MSE $=n^{-1}\sum_i(y_i-\hat y_i)^2$, RMSE $=\sqrt{\mathrm{MSE}}$, and $R^2=1-\sum_i(y_i-\hat y_i)^2/\sum_i(y_i-\bar y)^2$. MAPE is $100n^{-1}\sum_i|y_i-\hat y_i|/|y_i|$; all holdout prices are positive, but MAPE remains sensitive to low-priced cars. Fold standard deviation is descriptive, not a confidence interval. A paired cluster bootstrap resamples vehicle-name groups to compare absolute errors of the weighted ensemble and tuned boosting. Residuals are defined as prediction minus actual; a negative residual denotes underprediction. The auxiliary variance diagnostic regresses squared residuals on a constant and prediction and reports an LM-style statistic; it is described as Breusch--Pagan-style because it is a project-specific auxiliary regression implementation.
+
+\subsection{Explainability Methods}
+TreeSHAP uses the fitted tuned Gradient Boosting model after the fitted transformations; global means are computed from 800 reproducibly sampled holdout rows. Permutation importance shuffles each raw input and records the increase in holdout MAE for both tuned Gradient Boosting and Extra Trees. Partial-dependence plots summarize average predictions over selected feature values. A local TreeSHAP waterfall is generated for one Ciaz record. These explanations quantify attribution or model reliance, not causal effects. High-cardinality vehicle names and correlated features can share or mask importance.
+
+\section{System Design and Implementation}
+The research implementation separates data preparation/experimentation from interactive prediction. Offline scripts perform EDA, preprocessing audit, model comparison, randomized search, ensemble evaluation, residual analysis, and SHAP/permutation/PDP analysis. The Streamlit application calls a prediction service that validates year and mileage and constructs the seven model inputs; a registry checks artifact schema version 4, loads the saved pipeline and metadata once per process, and exposes candidate model artifacts where present. The pipeline contains feature engineering, preprocessing, and estimator, so app predictions use the same transformations as training. No training occurs for an individual prediction.
+
+The application presents a commercial automotive valuation flow, price comparisons, model explanations, saved performance/data views, and an INR estimate with a dated INR-to-GHS reference conversion. The conversion is informational and does not change the INR-trained model target or validate Ghanaian market prices. The interface labels differences between candidate model outputs as model disagreement, not a calibrated prediction interval. SHAP contributions are generated for a prediction when requested.
+
+The active prediction artifact is schema version 4 and identifies tuned Gradient Boosting as the model selected by grouped-CV MAE. The registry loads the fitted pipeline and metadata once per app process, then applies the same feature schema and transformations to each validated request.
+
+\section{Experimental Setup and Model Development}
+All model comparisons use the same 12,720-row passenger-car cohort, seven raw inputs, group-aware train/holdout partition, and five grouped folds. The initial fixed-parameter comparison evaluates Simple Linear Regression, Multiple Linear Regression, Ridge, Lasso, Random Forest, Extra Trees, and Gradient Boosting. Hyperparameter search then compares baseline and tuned Ridge, Lasso, Random Forest, Extra Trees, and Gradient Boosting. Finally, equal voting, inverse-CV-MAE weighting, bagging, OOF stacking, and a Ridge--boosting hybrid are compared with tuned individual candidates. Search and fit times were measured on the project's runtime, but hardware specifications are not recorded; timing values are therefore environment-specific rather than hardware-normalized benchmarks.
+
+The tuning implementation reports elapsed search time for all candidates and refits the winning estimator on the training partition. The selected Ridge and Lasso penalties are $\alpha=987.77$ and $\alpha=7,114.48$, respectively. The selected Gradient Boosting configuration is 199 estimators, learning rate 0.01596, depth 3, minimum leaf 8, minimum split 6, subsample 0.657, and maximum features 0.75. The selected Extra Trees configuration is 480 estimators, depth 24, minimum leaf 3, minimum split 8, and maximum features 0.409. Random Forest uses 249 trees, depth 8, minimum leaf 8, minimum split 6, maximum features 0.409, and 0.670 maximum samples. Randomized-search wall time was 14.7 s (Ridge), 133.3 s (Lasso), 198.7 s (Random Forest), 304.0 s (Extra Trees), and 39.8 s (Gradient Boosting). Lasso emitted convergence warnings for some candidates; its score should be rechecked before interpreting coefficients. Search budgets are too small to call the returned values global optima.
+
+\section{Results and Performance Evaluation}
+\subsection{Baseline and Tuned Regressors}
+Table~\ref{tab:tuning} shows that all five searched estimators improve mean grouped-CV MAE relative to their fixed-parameter baselines. The relative CV improvements range from 2.97\% for Lasso to 5.50\% for Ridge. Gradient Boosting has the lowest tuned CV MAE; Extra Trees has the lowest tuned holdout RMSE and largest holdout $R^2$. Results vary by loss and no single estimator wins every metric.
+
+\begin{table*}[t]
+\caption{BASELINE AND RANDOMIZED-SEARCH RESULTS (INR; HOLDOUT IS A DEVELOPMENT SET)}
+\label{tab:tuning}
+\centering\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Base CV MAE & Tuned CV MAE $\pm$ SD & CV gain & Base holdout MAE & Tuned holdout MAE & Tuned RMSE & Tuned $R^2$\\
+\midrule
+Ridge & 382,036 & 361,019 $\pm$ 21,229 & 5.50\% & 357,704 & 345,733 & 927,197 & 0.368\\
+Lasso & 380,259 & 368,969 $\pm$ 17,482 & 2.97\% & 356,177 & 347,594 & 901,239 & 0.403\\
+Random Forest & 301,989 & 292,299 $\pm$ 19,968 & 3.21\% & 305,726 & 288,384 & 875,401 & 0.437\\
+Extra Trees & 295,949 & 285,791 $\pm$ 22,465 & 3.43\% & 291,178 & 282,068 & 866,731 & 0.448\\
+Gradient Boosting & 288,219 & \textbf{279,198 $\pm$ 29,043} & 3.13\% & 285,033 & 280,762 & 904,592 & 0.398\\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+The initial fixed-parameter algorithm comparison is consistent with this ranking pattern: Gradient Boosting attains CV MAE INR 288,219, followed by Extra Trees INR 295,949 and Random Forest INR 301,989. The age-only linear baseline has CV MAE INR 478,270, confirming that age alone omits substantial predictive information. Multiple Linear Regression, Ridge, and Lasso have higher CV MAE than the tree methods on this sample.
+
+\subsection{Individual Models and Ensembles}
+Table~\ref{tab:ensemble} compares tuned individual estimators and ensemble strategies. The weighted ensemble is the best ensemble by CV MAE, but its CV MAE is 0.19\% higher (worse) than tuned Gradient Boosting. On the repeatedly used holdout, its MAE is INR 2,515 lower than boosting, while its RMSE and $R^2$ sit between the strongest tree results. Extra Trees has the lowest holdout RMSE (INR 866,731) and the highest $R^2$ (0.448); stacking has slightly higher $R^2$ than the weighted ensemble (0.446) but substantially higher MAE. The paired group bootstrap interval for the weighted-minus-boosting MAE difference spans zero, so the observed holdout difference does not establish a statistically meaningful improvement.
+
+\begin{table*}[t]
+\caption{INDIVIDUAL AND ENSEMBLE MODEL RESULTS}
+\label{tab:ensemble}
+\centering\scriptsize
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & CV MAE $\pm$ SD & Holdout MAE & Holdout RMSE & $R^2$ & Fit (s) & Predict (ms/row)\\
+\midrule
+Gradient Boosting & \textbf{279,198 $\pm$ 32,471} & 280,762 & 904,592 & 0.398 & 3.90 & 0.010\\
+Weighted ensemble & 279,716 $\pm$ 25,432 & \textbf{278,247} & 869,486 & 0.444 & 36.04 & 0.101\\
+Equal voting & 279,850 $\pm$ 25,351 & 278,341 & 869,300 & 0.444 & 36.04 & 0.104\\
+Extra Trees & 285,791 $\pm$ 25,116 & 282,068 & \textbf{866,731} & \textbf{0.448} & 27.67 & 0.072\\
+Random Forest & 292,299 $\pm$ 22,324 & 288,384 & 875,401 & 0.437 & 4.47 & 0.027\\
+Bagging & 298,357 $\pm$ 24,202 & 295,789 & 905,311 & 0.397 & 6.00 & 0.022\\
+Ridge--GB hybrid & 298,612 $\pm$ 27,714 & 293,562 & 902,175 & 0.402 & 4.01 & 0.017\\
+Stacking (Ridge meta) & 311,415 $\pm$ 21,568 & 312,622 & 868,364 & 0.446 & 17.84 & 0.018\\
+Ridge & 361,019 $\pm$ 21,229 & 345,733 & 927,197 & 0.368 & 0.11 & 0.009\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Full Holdout Metrics and Error Behavior}
+The weighted ensemble's holdout MAE is INR 278,247, MSE is INR $7.560\times10^{11}$, RMSE is INR 869,486, $R^2=0.444$, and MAPE is 41.44\%. The low MAPE values are not a substitute for currency error because percentage error is large for inexpensive cars. Training MAE is INR 251,707, showing a train--holdout difference of INR 26,540; the corresponding training and holdout $R^2$ are 0.508 and 0.444. The tuned Gradient Boosting's holdout MAE is INR 280,762, MSE INR $8.183\times10^{11}$, RMSE INR 904,592, $R^2=0.398$, and MAPE 42.67\%.
+
+\begin{table*}[t]
+\caption{ALL IMPLEMENTED MODEL HOLDOUT METRICS (ERROR UNITS IN INR; MSE IN INR$^2$)}
+\label{tab:metrics}
+\centering\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & MAE & MSE ($10^{12}$) & RMSE & $R^2$ & MAPE\\
+\midrule
+Weighted ensemble & 278,247 & 0.756 & 869,486 & 0.444 & 41.44\%\\
+Tuned Gradient Boosting & 280,762 & 0.818 & 904,592 & 0.398 & 42.67\%\\
+Extra Trees & 282,068 & 0.751 & 866,731 & 0.448 & 39.88\%\\
+Original Gradient Boosting & 285,033 & 0.861 & 927,635 & 0.367 & 39.98\%\\
+Random Forest & 288,384 & 0.766 & 875,401 & 0.437 & 43.54\%\\
+Ridge & 345,733 & 0.860 & 927,197 & 0.368 & 75.31\%\\
+Lasso & 347,561 & 0.812 & 901,207 & 0.403 & 75.92\%\\
+Multiple Linear Regression & 362,467 & 0.794 & 891,137 & 0.416 & 79.07\%\\
+Simple Linear Regression (age only) & 463,552 & 1.167 & 1,080,441 & 0.142 & 101.22\%\\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+The mean prediction-minus-actual residual is negative for every evaluated model. It is INR $-62,445$ for the weighted ensemble, INR $-106,043$ for tuned boosting, and INR $-57,271$ for Extra Trees, indicating systematic aggregate underprediction on this holdout. All models show a positive association between predicted price and absolute residual (ensemble Spearman $\rho=0.534$), consistent with larger errors at higher predicted prices. The project's BP-style auxiliary LM diagnostics also reject constant residual variance at conventional thresholds, although their custom implementation and large sample warrant interpreting this alongside plots rather than treating the p-value as a definitive model assumption test.
+
+Actual-price terciles show that weighted-ensemble MAE rises from INR 91,886 in the lower price group ($n=924$) and INR 108,117 in the middle group ($n=834$) to INR 646,030 in the upper group ($n=854$). The upper group has a mean signed error of INR $-308,060$, demonstrating underprediction of expensive vehicles. Figure~\ref{fig:diagnostics} visualizes the spread and residual structure. It uses a reproducible random sample of at most 2,000 holdout predictions solely for legibility; metrics use all 2,612 rows.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig2_prediction_residual_diagnostics.pdf}
+\caption{Weighted-ensemble predicted-versus-actual and residual-versus-predicted diagnostics on the reused development holdout. The dashed lines denote identity and zero residual, respectively.}
+\label{fig:diagnostics}
+\end{figure*}
+
+\subsection{Explainability}
+TreeSHAP mean absolute values rank vehicle age highest (INR 155,920), followed by the encoded Diesel category (INR 121,091), Automatic transmission (INR 108,598), Manual transmission (INR 98,496), and the age--mileage interaction (INR 54,276). These are magnitudes of contributions across sampled cases and separately encoded categories; they are not isolated economic premiums. In particular, both transmission categories can have substantial attribution magnitudes because the binary indicators operate relative to the explainer's background distribution.
+
+Permutation importance on tuned Gradient Boosting ranks vehicle age first (MAE increase INR 136,061), transmission second (INR 121,364), and fuel type third (INR 85,972). Shuffling mileage increases MAE by INR 2,382, while seller type and owner contribute smaller measured increases on this holdout. The vehicle-name field has zero reported permutation increase under grouped holdout: name groups absent from training are mapped to unknown/infrequent categories, so this does not imply that vehicle identity is irrelevant for known-name predictions. This makes the grouping protocol conservative with respect to name memorization and exposes the limited generalization from this feature representation.
+
+\begin{table}[t]
+\caption{GLOBAL EXPLANATION RESULTS}
+\label{tab:xai}
+\centering\scriptsize
+\begin{tabular}{p{2.55cm}rr}
+\toprule
+Feature & SHAP (INR) & Permutation $\Delta$MAE (INR)\\
+\midrule
+Vehicle age & 155,920 & 136,061\\
+Fuel: diesel indicator & 121,091 & --\\
+Transmission: automatic indicator & 108,598 & --\\
+Transmission: manual indicator & 98,496 & --\\
+Age--mileage interaction & 54,276 & --\\
+Fuel: petrol indicator & 41,243 & --\\
+Transmission (raw field) & -- & 121,364 (GB); 152,251 (ET)\\
+Fuel type (raw field) & -- & 85,972 (GB); 96,394 (ET)\\
+Mileage (raw field) & -- & 2,382 (GB); 7,967 (ET)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_shap_importance.pdf}
+\caption{Global TreeSHAP importance for tuned Gradient Boosting. Encoded category indicators are reported separately.}
+\label{fig:shap}
+\end{figure}
+
+The partial-dependence curve for age decreases over most of the observed range, consistent with the raw negative age--price association; its flattening and local irregularity reflect the fitted model and averaging over other inputs. The selected local case is a 9-year-old Ciaz with 6,900 km, petrol fuel, dealer seller, manual transmission, and owner value ``0.'' The model predicts INR 507,253 against an observed INR 725,000. The local waterfall explains this model output relative to a TreeSHAP background value (INR 579,975); it does not state why the market price is what it is.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig4_pdp_vehicle_age.pdf}
+\caption{Gradient Boosting partial dependence on vehicle age. The curve is an average model response, not a causal depreciation curve.}
+\label{fig:pdp}
+\end{figure}
+
+\section{Discussion}
+The best model depends on the criterion. Tuned Gradient Boosting is selected by the training-only grouped-CV MAE rule. The weighted ensemble has slightly worse CV MAE but slightly better MAE on the reused holdout, and the cluster-bootstrap interval includes zero. Extra Trees leads the holdout RMSE and $R^2$ but has a larger train--holdout MAE gap (INR 46,634) and the largest training $R^2$ among leading tree models, a signal to validate its fit on new source/time data. These results do not support the general claim that ensembling is superior. If one model must be selected under the existing CV criterion, the defensible candidate is tuned Gradient Boosting; if minimizing this development holdout's MAE, the weighted ensemble is a candidate whose additional training and inference costs should be weighed against the unconfirmed small gain.
+
+The EDA findings have commercial plausibility but strong confounding: newer vehicles, lower mileage, certain fuels/transmissions, and higher-end manufacturers tend to appear at different prices, but vehicle class, trim, seller, source, and condition are not adjusted in those summaries. The model's explanations similarly describe learned predictive reliance. Buyers can use the factors to identify inputs to verify; sellers can compare an estimate with listings of similar age and usage; marketplaces can monitor segment-specific errors and avoid presenting a point estimate as an appraisal guarantee. Because expensive vehicles are underpredicted and residual variance increases with price, the interface should disclose larger uncertainty in high-value segments once an interval method has been calibrated.
+
+The implemented workflow preserves raw datasets, harmonizes units, explicitly filters the car cohort, handles exact duplicates before splitting, reduces repeated-name leakage through group splits, fits preprocessing per training fold, compares multiple estimator families, and separates model training artifacts from interactive inference. These practices improve reproducibility, but do not eliminate source shift, unobserved vehicle condition, or holdout reuse.
+
+\section{Limitations and Future Work}
+First, no untouched final test sample remains: the fixed development holdout was repeatedly inspected, so its metrics are optimistic as a final estimate after model selection. Second, no observation date or robust source-held-out protocol is available, limiting claims about future prices, new platforms, or changing markets. Third, the files have unequal populations and feature coverage; engine capacity and explicit make are omitted from the core model, and listing condition/history/location are absent. Fourth, high-cardinality name text and group splits create a difficult but incomplete proxy for unseen-model generalization. Fifth, the bounded randomized-search budgets do not identify global optima; Optuna/Bayesian and XGBoost searches were not performed. Lasso convergence warnings require follow-up. Sixth, the application has no calibrated prediction interval; model disagreement is not a statistical coverage guarantee.
+
+Future work should collect a dated, representative cohort from the target deployment market, retain provenance and vehicle condition fields, and reserve a new untouched source-held-out or later-period test. Model/ensemble selection should use nested grouped CV with uncertainty estimates; a predeclared business loss and price-segment targets should guide tuning. Candidate intervals can be developed with conformal or quantile methods and calibrated on separate data. Manufacturer/model normalization, external feature enrichment, source-shift diagnostics, fairness/subgroup checks, artifact versioning, and drift monitoring are additional research and engineering priorities. Ghana-market use requires Ghana-specific calibration and validation; a currency conversion alone does not make INR predictions locally valid.
+
+\section{Conclusion}
+This study presents a four-source, grouped-validation used-car price modeling workflow and an interactive Streamlit prediction application. On the 12,720-record passenger-car cohort, tuned Gradient Boosting achieved the lowest five-fold grouped-CV MAE at INR 279,198 $\pm$ 32,471. The weighted ensemble achieved a development-holdout MAE of INR 278,247, but the paired group-bootstrap interval did not distinguish its MAE from tuned Gradient Boosting; Extra Trees had the best holdout RMSE and $R^2$. Residual analysis showed underprediction and larger errors among expensive listings. SHAP and permutation analysis identified age, transmission, and fuel as important model inputs, without supporting causal interpretations. The evidence supports a reproducible empirical comparison; a new independent evaluation sample and calibrated uncertainty estimates remain necessary before commercial valuation claims.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

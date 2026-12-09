@@ -55,3 +55,25 @@ The Results view compares model estimates and labels the prediction spread as mo
 ## Interface direction
 
 The Streamlit interface uses a charcoal and racing-orange visual system with a compact automotive valuation flow, SVG identity/empty-state artwork, model comparison, and explainability. Ghana cedi values use the dated INR→GHS reference shown in the app; they are informational conversions, not live market quotes.
+
+## Academic Jupyter Notebook
+
+The complete, presentation-ready workflow is in [`Used_Car_Price_Prediction.ipynb`](notebooks/Used_Car_Price_Prediction.ipynb). It documents the completed EDA, preprocessing, model comparison, optimization, ensembles, evaluation, explainability, and saved-model prediction demonstration. The notebook reads reports and fitted model artifacts using paths relative to the repository; it does not retrain models.
+
+### Open and run
+
+From the project root, create/activate your Python environment, then install the documented dependencies:
+
+```bash
+python -m venv .venv
+# Windows PowerShell
+.venv\\Scripts\\Activate.ps1
+python -m pip install -r requirements.txt
+jupyter lab notebooks/Used_Car_Price_Prediction.ipynb
+```
+
+Alternatively run `jupyter notebook notebooks/Used_Car_Price_Prediction.ipynb`. Select the installed Python 3 kernel, then use **Run All**. Run Jupyter from the project root; the notebook is stored in `notebooks/`, and its code discovers the repository root while figures link to `reports/`. The source data lives under `data/raw/`; the notebook consumes the harmonized EDA file and saved experiment artifacts under `reports/`.
+
+The notebook uses existing project reports and `reports/optimization/best_tuned_model.joblib`. If those generated artifacts are missing in a fresh checkout, reproduce the upstream workflow using the commands in the training section above before opening the notebook. Do not use the existing holdout metrics as an untouched final test estimate; the holdout was consulted during project iterations.
+
+

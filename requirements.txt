@@ -1,6 +1,13 @@
+# Existing runtime dependencies
 pandas
 numpy
 scikit-learn==1.8.0
 joblib
 streamlit
 shap>=0.46
+
+# Notebook presentation and execution
+jupyterlab
+ipykernel
+matplotlib
+plotly
