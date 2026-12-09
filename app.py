@@ -1,7 +1,6 @@
 
 import streamlit as st
 import pandas as pd
-import joblib
 import base64
 import json
 from pathlib import Path
@@ -14,7 +13,7 @@ from prediction_service import validate_vehicle, predict_models, explain_predict
 
 st.set_page_config(
     page_title="AutoPredict | Vehicle Valuation",
-    page_icon="assets/autopredict-mark.svg",
+    page_icon="assets/brand/autopredict-icon-dark.svg",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
@@ -24,8 +23,6 @@ INR_TO_GHS = 0.1289
 FX_RATE_DATE = "9 December 2026"
 FX_RATE_SOURCE = "https://wise.com/us/currency-converter/inr-to-ghs-rate/history/09-12-2026"
 BASE_DIR = Path(__file__).parent
-MODEL_PATH = BASE_DIR / "preprocessed_used_car_price_model.joblib"
-METADATA_PATH = BASE_DIR / "preprocessed_model_metadata.json"
 
 
 # ==========================================================
