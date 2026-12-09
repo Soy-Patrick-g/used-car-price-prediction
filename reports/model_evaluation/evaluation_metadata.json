@@ -1,0 +1,16 @@
+{
+  "n_train": 10108,
+  "n_holdout": 2612,
+  "zero_price_count": 0,
+  "near_zero_under_1000_count": 0,
+  "mape_warning": "MAPE is computed only for nonzero actuals; all actual prices were positive.",
+  "weighted_vs_gradient_boosting_paired_bootstrap_mean_abs_error_difference_INR": -2515.121885166369,
+  "paired_bootstrap_95pct_CI_INR": [
+    -11715.274661312751,
+    6899.850090502135
+  ],
+  "paired_bootstrap_two_sided_tail_probability": 0.6008,
+  "holdout_status": "Previously used for model comparison and optimization; no longer a pristine untouched test set.",
+  "cv_source": "Existing grouped CV results: reports/ensembles/ensemble_comparison.csv; tuned individual results: reports/optimization/optimization_comparison.csv",
+  "paired_bootstrap_unit": "normalized vehicle-name group (cluster bootstrap)"
+}
