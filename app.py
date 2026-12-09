@@ -19,8 +19,8 @@ st.set_page_config(
 
 REFERENCE_YEAR = 2026
 BASE_DIR = Path(__file__).parent
-MODEL_PATH = BASE_DIR / "best_optimized_used_car_price_model.joblib"
-METADATA_PATH = BASE_DIR / "model_metadata.json"
+MODEL_PATH = BASE_DIR / "preprocessed_used_car_price_model.joblib"
+METADATA_PATH = BASE_DIR / "preprocessed_model_metadata.json"
 
 
 # ==========================================================
@@ -355,7 +355,7 @@ def load_metadata():
 try:
     model_metadata = {}
     model_metadata = load_metadata()
-    if model_metadata.get("artifact_schema_version") != 2:
+    if model_metadata.get("artifact_schema_version") != 3:
         raise RuntimeError("Model metadata is missing or outdated. Train the harmonized model before starting the app.")
     model = load_model()
     REFERENCE_YEAR = int(model_metadata.get("reference_year", REFERENCE_YEAR))
@@ -377,6 +377,11 @@ def get_model_categories(trained_model):
     Extract categories from the fitted OneHotEncoder
     inside the trained model's ColumnTransformer.
     """
+
+    # The selected regression may be wrapped to model log(price); its prediction
+    # method inverse-transforms back to INR, while preprocessing remains nested.
+    if hasattr(trained_model, "regressor_"):
+        trained_model = trained_model.regressor_
 
     if not hasattr(trained_model, "named_steps"):
         raise TypeError("The loaded model is not a Scikit-learn Pipeline.")
@@ -491,7 +496,7 @@ with right_col:
             st.code(model_error)
 
             st.warning(
-                "Make sure best_optimized_used_car_price_model.joblib "
+                "Make sure preprocessed_used_car_price_model.joblib "
                 "is located in the same directory as app.py."
             )
 
@@ -720,14 +725,13 @@ with right_col:
         )
 
         st.write(
-            "This project combines the Car Details from CarDekho dataset "
-            "and the CarDekho vehicle dataset to develop a machine-learning "
-            "system for predicting used vehicle selling prices."
+            "This project harmonizes four supplied Indian vehicle-listing datasets "
+            "to develop a machine-learning system for predicting used-car selling prices."
         )
 
         st.write(
-            "**Algorithms compared:** Multiple Linear Regression, "
-            "Decision Tree, Random Forest and Gradient Boosting."
+            "**Algorithms compared:** Ridge Regression with raw and log-transformed targets, "
+            "Random Forest and Extra Trees."
         )
 
         st.write(
@@ -737,8 +741,9 @@ with right_col:
         st.write(f"**Selected model:** {model_metadata.get('selected_model', 'Model artifact not accompanied by metadata')}.")
         if model_metadata:
             st.write(f"**Dataset:** {model_metadata.get('combined_valid_unique_rows', 'Unknown'):,} valid unique records from the four supplied sources.")
+            st.write(f"**Scope filter:** excluded {model_metadata.get('excluded_two_wheeler_rows', 0):,} motorcycle/scooter rows from the 301-row source; original CSVs are preserved.")
             st.write("**Price unit:** Indian rupees (INR). The 301-row source was converted from lakh units.")
-            st.write("**Selection:** lowest 5-fold cross-validation MAE on the training partition; the reported holdout metrics are in model_comparison.csv.")
+            st.write("**Selection:** lowest 5-fold grouped cross-validation MAE on the training partition; the holdout comparison is in preprocessed_model_comparison.csv.")
         else:
             st.warning("Training metadata is missing. Re-run used_car_price_model.py to create a matched model and metadata file.")
 

@@ -1,0 +1,18 @@
+{
+  "input_rows_after_core_cleaning": 12805,
+  "passenger_car_rows": 12720,
+  "excluded_two_wheeler_rows": 85,
+  "grouped_training_rows": 10108,
+  "grouped_test_rows": 2612,
+  "raw_input_feature_count": 7,
+  "engineered_core_column_count": 10,
+  "linear_encoded_train_features": 212,
+  "v4_spec_rich_rows": 2054,
+  "v4_spec_rich_encoded_train_features": 58,
+  "source_feature_used_in_model": false,
+  "numeric_imputation": "median with missingness indicators",
+  "categorical_imputation": "most_frequent; one-hot encoding fitted per training fold",
+  "rare_category_min_frequency": 10,
+  "scaler": "StandardScaler for linear models only",
+  "outlier_policy": "flag for review; no automatic clipping/removal beyond car-scope filtering and invalid core values"
+}

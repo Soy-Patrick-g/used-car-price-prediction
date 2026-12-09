@@ -1,0 +1,7 @@
+{
+  "threshold": 0.0001,
+  "features_before": 212,
+  "features_above_threshold": 212,
+  "features_flagged_low_variance": 0,
+  "applied_to_deployment_pipeline": false
+}

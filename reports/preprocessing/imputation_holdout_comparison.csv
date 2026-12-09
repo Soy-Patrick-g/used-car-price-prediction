@@ -1,0 +1,4 @@
+numeric_imputation,evaluation,train_rows,test_rows,MAE_INR,RMSE_INR,R2
+mean,v4 grouped holdout; INR scale,1614,440,869422.3796372082,1448528.248152031,0.6112625527504224
+median,v4 grouped holdout; INR scale,1614,440,869376.7911491147,1448512.8470584268,0.6112708190027274
+most_frequent,v4 grouped holdout; INR scale,1614,440,868888.034312068,1448268.7236628989,0.6114018359847956

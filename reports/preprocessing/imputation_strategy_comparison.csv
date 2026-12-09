@@ -1,0 +1,9 @@
+feature,strategy,nonmissing_n,missing_n,missing_pct,imputed_value,observed_skew,reason
+Engine_CC in v3+v4 only,mean,6869,231,3.2535211267605635,1489.1365555393797,1.4902127120282604,Sensitive to the right tail; candidate benchmark
+Engine_CC in v3+v4 only,median,6869,231,3.2535211267605635,1298.0,1.4902127120282604,Robust to skew and high-capacity extremes; selected numeric imputation
+Engine_CC in v3+v4 only,mode,6869,231,3.2535211267605635,1248.0,1.4902127120282604,Discrete-value baseline; may overconcentrate common engine sizes
+Car_Name,mode (most_frequent),10108,0,0.0,Maruti Swift Dzire VDI,,Core category is complete in this sample; mode is a fold-fitted fallback only
+Fuel_Type,mode (most_frequent),10108,0,0.0,Diesel,,Core category is complete in this sample; mode is a fold-fitted fallback only
+Seller_Type,mode (most_frequent),10108,0,0.0,Individual,,Core category is complete in this sample; mode is a fold-fitted fallback only
+Transmission,mode (most_frequent),10108,0,0.0,Manual,,Core category is complete in this sample; mode is a fold-fitted fallback only
+Owner,mode (most_frequent),10108,0,0.0,First Owner,,Core category is complete in this sample; mode is a fold-fitted fallback only

@@ -17,16 +17,20 @@ The provided versions are included in this repository. The training script harmo
 
 ```bash
 pip install -r requirements.txt
+python eda/perform_eda.py
+python preprocessing_audit.py
 python used_car_price_model.py
 ```
 
-The script compares Ridge Regression, Random Forest, and Extra Trees. Each candidate receives randomized hyperparameter search with five-fold grouped cross-validation on the training partition. Both cross-validation and the 20% holdout keep normalized vehicle names together, reducing leakage from repeated listings for the same named model. It selects by cross-validation MAE, evaluates on the holdout, then refits the winning configuration on all eligible rows for deployment.
+The EDA and preprocessing scripts create detailed analysis tables and figures without changing the source CSVs. The model script compares raw-target Ridge, log-target Ridge, Random Forest, and Extra Trees using the leakage-safe preprocessing pipeline in `used_car_preprocessing.py`. The core model filters the 85 identified motorcycles/scooters from the 301-row source because the project scope is used cars; the raw file remains unchanged. Each candidate receives randomized hyperparameter search with five-fold grouped cross-validation on the training partition. Both cross-validation and the 20% holdout keep normalized vehicle names together. It selects by cross-validation MAE, evaluates on the holdout, then refits the winning configuration on all eligible rows for deployment. Log-target predictions are inverse-transformed back to INR.
+
+The core model uses one-hot encoding for nominal fields, ordinal owner-count engineering, mileage per year, and an age/mileage interaction. Linear models use `log1p` and standard scaling for skewed numeric predictors; tree models use raw scales. An optional engine/manufacturer preprocessing variant is available for specification-rich modeling, while the main model avoids engine fields that are structurally absent from several sources.
 
 Outputs:
 
-- `best_optimized_used_car_price_model.joblib`: fitted preprocessing and regression pipeline.
-- `model_metadata.json`: data sources, feature schema, selected model, and training setup.
-- `model_comparison.csv`: cross-validation and holdout metrics for each candidate.
+- `preprocessed_used_car_price_model.joblib`: fitted preprocessing and regression pipeline; the earlier model artifact is preserved.
+- `preprocessed_model_metadata.json`: data sources, feature schema, selected model, and training setup.
+- `preprocessed_model_comparison.csv`: cross-validation and holdout metrics for each candidate; the earlier comparison file is preserved.
 
 ## Run the prediction app
 

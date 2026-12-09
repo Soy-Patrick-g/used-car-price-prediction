@@ -1,0 +1,213 @@
+encoded_feature,rfe_rank,selected
+log_numeric__Kms_Driven,1,True
+log_numeric__Km_Per_Year,1,True
+scaled_numeric__Vehicle_Age,1,True
+scaled_numeric__Age_Mileage_Interaction,1,True
+categorical__Car_Name_Audi A6 35 TDI Matrix,1,True
+categorical__Car_Name_BMW 5-Series 520d Luxury Line [2017-2019],1,True
+categorical__Car_Name_BMW X1 sDrive20d xLine,1,True
+categorical__Car_Name_Honda City 1.5 S MT,1,True
+categorical__Car_Name_Honda City 1.5 V AT,1,True
+categorical__Car_Name_Honda City 1.5 V MT,1,True
+categorical__Car_Name_Honda City i VTEC V,1,True
+categorical__Car_Name_Hyundai Grand i10 1.2 Kappa Magna AT,1,True
+categorical__Car_Name_Hyundai i20 Asta 1.2,1,True
+categorical__Car_Name_Mahindra XUV500 W10 2WD,1,True
+categorical__Car_Name_Mahindra XUV500 W8 2WD,1,True
+categorical__Car_Name_Maruti Wagon R AMT VXI,1,True
+categorical__Car_Name_Renault KWID RXL,1,True
+categorical__Car_Name_Toyota Fortuner 2.8 4x2 AT [2016-2020],1,True
+categorical__Car_Name_Toyota Fortuner 3.0 Diesel,1,True
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 7 Seater,1,True
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 8 Seater,1,True
+categorical__Car_Name_Toyota Innova 2.5 V Diesel 7-seater,1,True
+categorical__Car_Name_Toyota Innova 2.5 VX (Diesel) 7 Seater,1,True
+categorical__Car_Name_city,1,True
+categorical__Fuel_Type_CNG,1,True
+categorical__Fuel_Type_Diesel,1,True
+categorical__Seller_Type_Corporate,1,True
+categorical__Transmission_Automatic,1,True
+categorical__Transmission_Manual,1,True
+categorical__Owner_UnRegistered Car,1,True
+categorical__Car_Name_Ford Figo Aspire 1.5 TDCi Titanium,2,False
+categorical__Car_Name_Honda City 2017-2020 GXi,2,False
+categorical__Car_Name_Honda City V MT,2,False
+categorical__Car_Name_Mahindra Bolero Power Plus SLX,2,False
+categorical__Car_Name_Mahindra XUV500 W8 4WD,2,False
+categorical__Car_Name_Maruti Alto 800 VXI,2,False
+categorical__Car_Name_Maruti Ertiga VXI,2,False
+categorical__Car_Name_Maruti Swift Dzire LDI,2,False
+categorical__Car_Name_Maruti Swift Dzire VXI,2,False
+categorical__Car_Name_Maruti Swift Dzire VXi,2,False
+categorical__Car_Name_Maruti Wagon R LXI Minor,2,False
+categorical__Car_Name_Toyota Innova 2.5 V Diesel 8-seater,2,False
+categorical__Car_Name_corolla altis,2,False
+categorical__Fuel_Type_Petrol,2,False
+categorical__Car_Name_Chevrolet Beat Diesel LS,3,False
+categorical__Car_Name_Ford EcoSport 1.5 Diesel Titanium BSIV,3,False
+categorical__Car_Name_Ford Endeavour 3.2 Titanium AT 4X4,3,False
+categorical__Car_Name_Ford Figo Diesel Titanium,3,False
+categorical__Car_Name_Hyundai EON 1.0 Era Plus,3,False
+categorical__Car_Name_Hyundai Grand i10 CRDi Sportz,3,False
+categorical__Car_Name_Hyundai Santro Xing GLS,3,False
+categorical__Car_Name_Hyundai i10 Era,3,False
+categorical__Car_Name_Hyundai i10 Magna 1.2 iTech SE,3,False
+categorical__Car_Name_Hyundai i10 Sportz,3,False
+categorical__Car_Name_Hyundai i10 Sportz 1.2,3,False
+categorical__Car_Name_Hyundai i20 1.2 Sportz,3,False
+categorical__Car_Name_Hyundai i20 Sportz 1.2,3,False
+categorical__Car_Name_Mahindra XUV500 W6 2WD,3,False
+categorical__Car_Name_Maruti A-Star Vxi,3,False
+categorical__Car_Name_Maruti Alto K10 2010-2014 VXI,3,False
+categorical__Car_Name_Maruti Alto LX,3,False
+categorical__Car_Name_Maruti Alto LX BSIII,3,False
+categorical__Car_Name_Maruti Eeco CNG 5 Seater AC BSIV,3,False
+categorical__Car_Name_Maruti Omni E MPI STD BS IV,3,False
+categorical__Car_Name_Maruti Ritz LDi,3,False
+categorical__Car_Name_Maruti Ritz VDi,3,False
+categorical__Car_Name_Maruti Suzuki Swift DZire VXI,3,False
+categorical__Car_Name_Maruti Swift Dzire VDI,3,False
+categorical__Car_Name_Nissan Sunny XL,3,False
+categorical__Car_Name_Renault KWID 1.0 RXT Optional,3,False
+categorical__Car_Name_Renault KWID RXT,3,False
+categorical__Car_Name_Renault KWID RXT Optional,3,False
+categorical__Car_Name_Tata Indica GLS BS IV,3,False
+categorical__Car_Name_Tata Indica Vista Quadrajet VX,3,False
+categorical__Car_Name_Tata Indica Vista TDI LS,3,False
+categorical__Car_Name_Tata Indica Vista TDI LX,3,False
+categorical__Car_Name_Tata Indigo CR4,3,False
+categorical__Car_Name_Tata Indigo CS LS (TDI) BS-III,3,False
+categorical__Car_Name_Tata Indigo CS eLX BS IV,3,False
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 7 Seater BS IV,3,False
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 8 Seater BS IV,3,False
+categorical__Car_Name_fortuner,3,False
+categorical__Seller_Type_Dealer,3,False
+categorical__Seller_Type_Trustmark Dealer,3,False
+categorical__Seller_Type_infrequent_sklearn,3,False
+categorical__Owner_Test Drive Car,3,False
+categorical__Car_Name_Chevrolet Spark 1.0 LS,4,False
+categorical__Car_Name_Ford Figo Diesel LXI,4,False
+categorical__Car_Name_Honda Amaze S i-Dtech,4,False
+categorical__Car_Name_Honda Brio S MT,4,False
+categorical__Car_Name_Honda City V,4,False
+categorical__Car_Name_Honda WR-V i-DTEC VX,4,False
+categorical__Car_Name_Honda WR-V i-VTEC VX,4,False
+categorical__Car_Name_Hyundai Accent Executive,4,False
+categorical__Car_Name_Hyundai Grand i10 Asta,4,False
+categorical__Car_Name_Hyundai Santro Xing GL Plus,4,False
+categorical__Car_Name_Hyundai Santro Xing XG,4,False
+categorical__Car_Name_Hyundai Xcent 1.2 VTVT S,4,False
+categorical__Car_Name_Hyundai i20 1.2 Asta,4,False
+categorical__Car_Name_Hyundai i20 1.4 Asta Option,4,False
+categorical__Car_Name_Mahindra Scorpio 1.99 S10,4,False
+categorical__Car_Name_Mahindra TUV 300 T6 Plus,4,False
+categorical__Car_Name_Mahindra TUV 300 mHAWK100 T8,4,False
+categorical__Car_Name_Mahindra Thar CRDe,4,False
+categorical__Car_Name_Maruti Alto 800 LXI,4,False
+categorical__Car_Name_Maruti Baleno Alpha 1.3,4,False
+categorical__Car_Name_Maruti Omni E 8 Str STD,4,False
+categorical__Car_Name_Maruti Ritz VXi,4,False
+categorical__Car_Name_Maruti Suzuki Swift VXi [2014-2017],4,False
+categorical__Car_Name_Maruti Swift VDI BSIV,4,False
+categorical__Car_Name_Maruti Vitara Brezza VDi Option,4,False
+categorical__Car_Name_Maruti Vitara Brezza ZDi,4,False
+categorical__Car_Name_Maruti Wagon R LX Minor,4,False
+categorical__Car_Name_Maruti Wagon R LXI BS IV,4,False
+categorical__Car_Name_Maruti Wagon R VXI,4,False
+categorical__Car_Name_Maruti Wagon R VXI BSIII,4,False
+categorical__Car_Name_Tata Indica V2 DLS TC,4,False
+categorical__Car_Name_Tata Indica Vista Aqua 1.4 TDI,4,False
+categorical__Car_Name_Tata Indica Vista Quadrajet LS,4,False
+categorical__Car_Name_Tata Indica Vista Terra 1.4 TDI,4,False
+categorical__Car_Name_Tata Indigo CS LX (TDI) BS III,4,False
+categorical__Car_Name_Tata Indigo LS,4,False
+categorical__Car_Name_Tata Indigo LX,4,False
+categorical__Car_Name_Tata Indigo TDI,4,False
+categorical__Car_Name_Tata Tiago 1.2 Revotron XZ,4,False
+categorical__Car_Name_verna,4,False
+categorical__Fuel_Type_infrequent_sklearn,4,False
+categorical__Seller_Type_Individual,4,False
+scaled_numeric__missingindicator_Owner_Count,5,False
+categorical__Car_Name_Chevrolet Spark 1.0 LT,5,False
+categorical__Car_Name_Ford Fiesta Classic 1.4 Duratorq CLXI,5,False
+categorical__Car_Name_Honda Amaze VX i-DTEC,5,False
+categorical__Car_Name_Hyundai EON Magna Plus,5,False
+categorical__Car_Name_Hyundai EON Sportz,5,False
+categorical__Car_Name_Hyundai Grand i10 1.2 Kappa Asta,5,False
+categorical__Car_Name_Hyundai Grand i10 Magna,5,False
+categorical__Car_Name_Hyundai i20 1.2 Asta Option,5,False
+categorical__Car_Name_Hyundai i20 Active 1.2 S,5,False
+categorical__Car_Name_Hyundai i20 Active 1.2 SX,5,False
+categorical__Car_Name_Hyundai i20 Asta 1.4 CRDi,5,False
+categorical__Car_Name_Hyundai i20 Magna 1.4 CRDi (Diesel),5,False
+categorical__Car_Name_Hyundai i20 Sportz 1.4 CRDi,5,False
+categorical__Car_Name_Mahindra Bolero 2011-2019 SLE,5,False
+categorical__Car_Name_Mahindra Bolero 2011-2019 SLX,5,False
+categorical__Car_Name_Mahindra Bolero DI,5,False
+categorical__Car_Name_Mahindra TUV 300 T8,5,False
+categorical__Car_Name_Mahindra Xylo D2,5,False
+categorical__Car_Name_Maruti Ciaz ZDi Plus SHVS,5,False
+categorical__Car_Name_Maruti Eeco 5 Seater AC BSIV,5,False
+categorical__Car_Name_Maruti Eeco 7 Seater Standard BSIV,5,False
+categorical__Car_Name_Maruti Ertiga SHVS VDI,5,False
+categorical__Car_Name_Maruti Ertiga ZDI,5,False
+categorical__Car_Name_Maruti Omni MPI STD BSIV,5,False
+categorical__Car_Name_Maruti Swift Dzire LDi,5,False
+categorical__Car_Name_Maruti Swift Dzire VDi,5,False
+categorical__Car_Name_Maruti Swift VXI,5,False
+categorical__Car_Name_Maruti Swift VXI Optional,5,False
+categorical__Car_Name_Maruti Vitara Brezza ZDi Plus,5,False
+categorical__Car_Name_Maruti Wagon R Stingray VXI,5,False
+categorical__Car_Name_Maruti Zen LXI,5,False
+categorical__Car_Name_Renault Duster 85PS Diesel RxE,5,False
+categorical__Car_Name_Renault Duster 85PS Diesel RxL,5,False
+categorical__Car_Name_Tata Manza Aura (ABS) Quadrajet BS IV,5,False
+categorical__Car_Name_Tata Nexon 1.2 Revotron XM,5,False
+categorical__Car_Name_Toyota Etios GD,5,False
+categorical__Car_Name_Toyota Etios Liva GD,5,False
+categorical__Car_Name_Volkswagen Polo Diesel Highline 1.2L,5,False
+categorical__Car_Name_Volkswagen Polo Diesel Trendline 1.2L,5,False
+categorical__Car_Name_Volkswagen Vento Diesel Highline,5,False
+categorical__Owner_2 Previous Owners,5,False
+scaled_numeric__Owner_Count,6,False
+categorical__Car_Name_Chevrolet Beat LS,6,False
+categorical__Car_Name_Ford Ecosport 1.5 DV5 MT Titanium,6,False
+categorical__Car_Name_Hyundai EON Era Plus,6,False
+categorical__Car_Name_Hyundai Grand i10 Sportz,6,False
+categorical__Car_Name_Hyundai Verna 1.6 SX,6,False
+categorical__Car_Name_Hyundai Verna 1.6 SX CRDi (O),6,False
+categorical__Car_Name_Hyundai Verna CRDi SX,6,False
+categorical__Car_Name_Hyundai Verna CRDi SX ABS,6,False
+categorical__Car_Name_Hyundai i10 Sportz 1.1L,6,False
+categorical__Car_Name_Hyundai i20 1.2 Spotz,6,False
+categorical__Car_Name_Hyundai i20 1.4 CRDi Asta,6,False
+categorical__Car_Name_Mahindra Bolero 2011-2019 ZLX,6,False
+categorical__Car_Name_Mahindra Bolero SLX,6,False
+categorical__Car_Name_Mahindra Scorpio EX,6,False
+categorical__Car_Name_Mahindra Scorpio M2DI,6,False
+categorical__Car_Name_Maruti 800 AC,6,False
+categorical__Car_Name_Maruti 800 Std,6,False
+categorical__Car_Name_Maruti Alto K10 LXI,6,False
+categorical__Car_Name_Maruti Baleno Alpha 1.2,6,False
+categorical__Car_Name_Maruti Baleno Delta 1.2,6,False
+categorical__Car_Name_Maruti Baleno Zeta 1.2,6,False
+categorical__Car_Name_Maruti Celerio VXI,6,False
+categorical__Car_Name_Maruti Celerio ZXI,6,False
+categorical__Car_Name_Maruti Ertiga SHVS ZDI Plus,6,False
+categorical__Car_Name_Maruti Ertiga VDI,6,False
+categorical__Car_Name_Maruti Suzuki Swift VXi,6,False
+categorical__Car_Name_Maruti Swift Vdi BSIII,6,False
+categorical__Car_Name_Maruti Swift ZDi,6,False
+categorical__Car_Name_Maruti Wagon R LXI CNG,6,False
+categorical__Car_Name_Maruti Wagon R VXI BS IV,6,False
+categorical__Car_Name_Maruti Zen LX,6,False
+categorical__Car_Name_Nissan Terrano XL 85 PS,6,False
+categorical__Car_Name_Renault Duster 110PS Diesel RxZ,6,False
+categorical__Car_Name_Renault Duster 85PS Diesel RxL Optional,6,False
+categorical__Car_Name_Tata Safari Storme EX,6,False
+categorical__Car_Name_Tata Zest Revotron 1.2 XT,6,False
+categorical__Car_Name_infrequent_sklearn,6,False
+categorical__Fuel_Type_LPG,6,False
+categorical__Owner_0 Previous Owners,6,False
+categorical__Owner_1 Previous Owner,6,False
+categorical__Owner_3+ Previous Owners,6,False

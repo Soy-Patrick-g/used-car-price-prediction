@@ -1,0 +1,11 @@
+feature,mutual_information_log_price,discrete_feature
+Car_Name,1.3968669017679058,True
+Vehicle_Age,0.4100037024625438,False
+Age_Mileage_Interaction,0.31870881759324554,False
+Transmission,0.1614880908585039,True
+Kms_Driven,0.09431436274760685,False
+Owner,0.09082571233130832,True
+Owner_Count,0.0803838401206971,False
+Fuel_Type,0.06928076537867511,True
+Km_Per_Year,0.06306749817348845,False
+Seller_Type,0.030371890593888784,True

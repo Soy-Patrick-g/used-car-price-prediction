@@ -1,0 +1,5 @@
+stage,rows,columns,missing_cells,representation
+Harmonized input (car scope),12720,12,14743,canonical pandas frame including target/source
+Model input before feature engineering,10108,7,0,grouped training partition only
+Engineered model input (train partition),10108,10,35,"derived age, annual mileage, interaction, owner count"
+Linear encoded matrix (train partition),10108,212,0,"fold-fitted imputation, one-hot, log1p and scaling"

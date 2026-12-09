@@ -1,0 +1,7 @@
+feature,raw_skew,log1p_skew,log1p_applied_in_linear_pipeline,linear_transform
+Kms_Driven,12.445907989326367,-1.8319688407133519,True,log1p then StandardScaler
+Km_Per_Year,14.831069087297921,-1.7127741957235048,True,log1p then StandardScaler
+Vehicle_Age,0.9128149096895383,-0.030451728277844606,False,StandardScaler
+Age_Mileage_Interaction,-0.37012475268910705,-2.0336204363190675,False,StandardScaler
+Owner_Count,1.5395995934239013,0.9753669700754062,False,StandardScaler
+Selling_Price target,9.701377384837494,0.31482255890795663,False,target retained in INR; optional TransformedTargetRegressor wrapper

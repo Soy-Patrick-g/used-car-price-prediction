@@ -1,0 +1,213 @@
+encoded_feature,extra_trees_importance
+categorical__Transmission_Manual,0.22838711626711308
+categorical__Transmission_Automatic,0.1933363035881254
+scaled_numeric__Vehicle_Age,0.1645199666924493
+scaled_numeric__Age_Mileage_Interaction,0.14163087687995723
+log_numeric__Kms_Driven,0.0667365319846286
+log_numeric__Km_Per_Year,0.04773844209670211
+categorical__Fuel_Type_Petrol,0.039096723057380905
+categorical__Fuel_Type_Diesel,0.03304422309818139
+categorical__Owner_0 Previous Owners,0.016624872866502896
+categorical__Seller_Type_Corporate,0.01039815062412792
+categorical__Owner_2 Previous Owners,0.007942583807471263
+categorical__Owner_UnRegistered Car,0.007549812033603686
+scaled_numeric__Owner_Count,0.007077874013909523
+categorical__Seller_Type_Individual,0.0062408910300125004
+categorical__Car_Name_infrequent_sklearn,0.00535662850160785
+categorical__Seller_Type_Dealer,0.0050596794699454125
+scaled_numeric__missingindicator_Owner_Count,0.004757324129469862
+categorical__Owner_1 Previous Owner,0.004750682649008334
+categorical__Car_Name_Mahindra XUV500 W10 2WD,0.000870443748722223
+categorical__Fuel_Type_infrequent_sklearn,0.0008687234511094296
+categorical__Car_Name_BMW 5-Series 520d Luxury Line [2017-2019],0.0008022016326084914
+categorical__Car_Name_Toyota Fortuner 3.0 Diesel,0.0007414759902218758
+categorical__Car_Name_Toyota Innova 2.5 VX (Diesel) 7 Seater,0.00044924334132122556
+categorical__Car_Name_Maruti Alto 800 LXI,0.00033656672990904353
+categorical__Car_Name_Mahindra XUV500 W8 2WD,0.00032097171196837176
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 8 Seater,0.00029195754645167647
+categorical__Car_Name_Mahindra XUV500 W6 2WD,0.00024442500120336027
+categorical__Car_Name_city,0.00023984389280703504
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 7 Seater,0.00023832516445759149
+categorical__Car_Name_Toyota Innova 2.5 V Diesel 7-seater,0.00019365253023672513
+categorical__Car_Name_Mahindra XUV500 W8 4WD,0.00018539157424225688
+categorical__Car_Name_Honda City V,0.00017000370701785052
+categorical__Car_Name_Maruti Swift Dzire VDI,0.00013309441168009742
+categorical__Car_Name_Honda City i VTEC V,0.00011613379431202797
+categorical__Fuel_Type_CNG,0.00011433514385100939
+categorical__Car_Name_Hyundai EON Era Plus,0.00011433107346737674
+categorical__Seller_Type_Trustmark Dealer,0.00010540001994879586
+categorical__Car_Name_Maruti Alto 800 VXI,0.00010256450622436023
+categorical__Car_Name_Honda WR-V i-VTEC VX,0.00010038337953228568
+categorical__Car_Name_corolla altis,9.884395667154724e-05
+categorical__Car_Name_Renault KWID RXT,9.31103585369555e-05
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 8 Seater BS IV,9.067598707739624e-05
+categorical__Car_Name_Maruti Wagon R AMT VXI,8.731747997698966e-05
+categorical__Car_Name_Maruti Ertiga VDI,7.828892650120263e-05
+categorical__Car_Name_Hyundai EON Magna Plus,7.278822568400577e-05
+categorical__Car_Name_Maruti Swift Dzire VXI,7.258063300494763e-05
+categorical__Car_Name_Maruti Omni E MPI STD BS IV,6.907873198238178e-05
+categorical__Car_Name_Chevrolet Beat Diesel LS,6.652775049850837e-05
+categorical__Car_Name_Toyota Innova 2.5 V Diesel 8-seater,5.68442741398262e-05
+categorical__Car_Name_Audi A6 35 TDI Matrix,5.6267792982160156e-05
+categorical__Car_Name_Renault KWID RXL,5.461944625029123e-05
+categorical__Owner_Test Drive Car,5.2854488586807804e-05
+categorical__Car_Name_Ford Figo Diesel Titanium,5.2354604193219585e-05
+categorical__Car_Name_Maruti Ertiga ZDI,5.218655962574271e-05
+categorical__Car_Name_Hyundai i20 1.2 Asta Option,4.936558074637554e-05
+categorical__Car_Name_Tata Indica Vista TDI LS,4.820294660827625e-05
+categorical__Car_Name_Renault KWID 1.0 RXT Optional,4.746030496776957e-05
+categorical__Car_Name_Mahindra Scorpio 1.99 S10,4.591017687401297e-05
+categorical__Car_Name_Hyundai Grand i10 CRDi Sportz,4.5176990726909964e-05
+categorical__Car_Name_Hyundai Verna 1.6 SX CRDi (O),4.504127355392025e-05
+categorical__Car_Name_Tata Indigo CR4,4.089263084574403e-05
+categorical__Car_Name_Maruti Ritz VDi,4.063666138850923e-05
+categorical__Car_Name_Maruti Swift VDI BSIV,3.959420247410951e-05
+categorical__Car_Name_Renault KWID RXT Optional,3.938424023015442e-05
+categorical__Car_Name_Toyota Innova 2.5 G (Diesel) 7 Seater BS IV,3.8354093322312096e-05
+categorical__Car_Name_Honda City 1.5 S MT,3.610383392274342e-05
+categorical__Car_Name_Maruti Ertiga SHVS ZDI Plus,3.5421620851753714e-05
+categorical__Car_Name_Hyundai Verna 1.6 SX,3.537017313145837e-05
+categorical__Car_Name_Hyundai EON 1.0 Era Plus,3.506929433124958e-05
+categorical__Car_Name_BMW X1 sDrive20d xLine,3.498760788000449e-05
+categorical__Car_Name_Hyundai Grand i10 1.2 Kappa Magna AT,3.489090595742702e-05
+categorical__Car_Name_fortuner,3.435855471520492e-05
+categorical__Car_Name_Maruti Ertiga VXI,3.3914846039809744e-05
+categorical__Car_Name_Hyundai i20 1.2 Asta,3.289049504708465e-05
+categorical__Car_Name_Hyundai i20 Active 1.2 SX,3.219846316543797e-05
+categorical__Car_Name_Maruti Baleno Alpha 1.2,2.980956835518057e-05
+categorical__Car_Name_Maruti Swift Dzire LDI,2.953514991961911e-05
+categorical__Car_Name_Maruti Baleno Delta 1.2,2.924148162171916e-05
+categorical__Car_Name_Tata Indica Vista Quadrajet VX,2.879614830535021e-05
+categorical__Car_Name_Hyundai i20 Active 1.2 S,2.8587471028254116e-05
+categorical__Car_Name_Hyundai i20 Asta 1.2,2.7871818658463805e-05
+categorical__Car_Name_Honda City V MT,2.7257899760982775e-05
+categorical__Car_Name_Honda City 1.5 V AT,2.709438125887681e-05
+categorical__Owner_3+ Previous Owners,2.5163879236969756e-05
+categorical__Car_Name_Maruti Ritz LDi,2.455097647353498e-05
+categorical__Car_Name_Honda City 1.5 V MT,2.352066614120267e-05
+categorical__Car_Name_Maruti Eeco 5 Seater AC BSIV,2.3028522181275417e-05
+categorical__Car_Name_Hyundai i20 Sportz 1.2,2.2698066696241634e-05
+categorical__Car_Name_Hyundai i20 1.2 Spotz,2.262271841268918e-05
+categorical__Car_Name_Renault Duster 110PS Diesel RxZ,2.2554608483813572e-05
+categorical__Car_Name_Maruti 800 AC,2.2553076816237388e-05
+categorical__Car_Name_Tata Indica Vista Quadrajet LS,2.228191383149667e-05
+categorical__Car_Name_Toyota Fortuner 2.8 4x2 AT [2016-2020],2.2191386345244318e-05
+categorical__Car_Name_Ford Endeavour 3.2 Titanium AT 4X4,2.1957696637809037e-05
+categorical__Car_Name_Tata Indigo CS LS (TDI) BS-III,2.167136208343167e-05
+categorical__Car_Name_Maruti Vitara Brezza ZDi Plus,2.0563505572252577e-05
+categorical__Car_Name_Maruti Swift VXI,2.0191175399369898e-05
+categorical__Car_Name_Maruti Ertiga SHVS VDI,1.9836998916398896e-05
+categorical__Car_Name_Tata Indica Vista Aqua 1.4 TDI,1.9327091470947332e-05
+categorical__Car_Name_Maruti Eeco 7 Seater Standard BSIV,1.9194037017554955e-05
+categorical__Car_Name_Maruti Wagon R VXI BS IV,1.902718473535517e-05
+categorical__Car_Name_Maruti Swift VXI Optional,1.892833643304512e-05
+categorical__Car_Name_Tata Indigo LX,1.801070915964055e-05
+categorical__Car_Name_Maruti Baleno Zeta 1.2,1.77332309454794e-05
+categorical__Car_Name_Tata Indica Vista TDI LX,1.7278859862863345e-05
+categorical__Car_Name_Tata Indigo LS,1.657259484934828e-05
+categorical__Car_Name_Ford Figo Aspire 1.5 TDCi Titanium,1.4871024616027594e-05
+categorical__Car_Name_Tata Indigo CS LX (TDI) BS III,1.431971610765204e-05
+categorical__Car_Name_Tata Tiago 1.2 Revotron XZ,1.3889312010378035e-05
+categorical__Car_Name_Hyundai EON Sportz,1.270169976120815e-05
+categorical__Car_Name_Hyundai Grand i10 Sportz,1.260516822972968e-05
+categorical__Car_Name_Maruti Omni MPI STD BSIV,1.2456753400645158e-05
+categorical__Car_Name_Mahindra Scorpio M2DI,1.2395668663772644e-05
+categorical__Car_Name_Tata Nexon 1.2 Revotron XM,1.214338005080353e-05
+categorical__Car_Name_verna,1.1788746860580874e-05
+categorical__Car_Name_Honda Amaze S i-Dtech,1.1712005116187087e-05
+categorical__Car_Name_Chevrolet Spark 1.0 LT,1.1241921593466723e-05
+categorical__Car_Name_Honda City 2017-2020 GXi,1.1147502151352718e-05
+categorical__Car_Name_Maruti Alto LX,1.093085911635462e-05
+categorical__Car_Name_Tata Indica V2 DLS TC,1.0406179622947904e-05
+categorical__Car_Name_Maruti Suzuki Swift DZire VXI,1.0226147667408051e-05
+categorical__Car_Name_Maruti Swift Dzire VXi,9.967023145370204e-06
+categorical__Car_Name_Tata Indica Vista Terra 1.4 TDI,9.81797379074483e-06
+categorical__Car_Name_Tata Indigo TDI,8.84540976359139e-06
+categorical__Car_Name_Maruti Alto K10 LXI,8.840041448551053e-06
+categorical__Car_Name_Mahindra Bolero Power Plus SLX,8.785231949160025e-06
+categorical__Car_Name_Hyundai Grand i10 1.2 Kappa Asta,8.109577442173097e-06
+categorical__Car_Name_Mahindra Bolero 2011-2019 SLX,7.868009672164496e-06
+categorical__Car_Name_Mahindra Bolero SLX,7.238344852426373e-06
+categorical__Car_Name_Renault Duster 85PS Diesel RxL Optional,7.157975925935223e-06
+categorical__Car_Name_Chevrolet Spark 1.0 LS,7.055412818872571e-06
+categorical__Car_Name_Hyundai Grand i10 Asta,6.892775268905456e-06
+categorical__Car_Name_Maruti Suzuki Swift VXi [2014-2017],6.789935683821243e-06
+categorical__Car_Name_Ford EcoSport 1.5 Diesel Titanium BSIV,6.264698679698005e-06
+categorical__Car_Name_Ford Figo Diesel LXI,5.64834863971364e-06
+categorical__Car_Name_Maruti Celerio VXI,5.595658322837723e-06
+categorical__Car_Name_Hyundai Xcent 1.2 VTVT S,5.219930965578642e-06
+categorical__Car_Name_Mahindra Bolero 2011-2019 ZLX,4.809293329709644e-06
+categorical__Car_Name_Tata Indica GLS BS IV,4.463231986114007e-06
+categorical__Car_Name_Maruti Swift Dzire VDi,4.406685456165555e-06
+categorical__Car_Name_Tata Indigo CS eLX BS IV,4.381908152884311e-06
+categorical__Car_Name_Maruti 800 Std,4.307069021930062e-06
+categorical__Car_Name_Tata Manza Aura (ABS) Quadrajet BS IV,4.128626425053126e-06
+categorical__Car_Name_Hyundai i20 1.2 Sportz,4.099774829763924e-06
+categorical__Car_Name_Maruti Suzuki Swift VXi,4.079986761033851e-06
+categorical__Car_Name_Nissan Terrano XL 85 PS,3.850990684383347e-06
+categorical__Car_Name_Toyota Etios GD,3.7672654945488603e-06
+categorical__Car_Name_Hyundai Grand i10 Magna,3.7013139635865157e-06
+categorical__Car_Name_Chevrolet Beat LS,3.687474684077348e-06
+categorical__Car_Name_Mahindra TUV 300 T8,3.4309119888037707e-06
+categorical__Car_Name_Maruti Alto K10 2010-2014 VXI,3.4182166103294946e-06
+categorical__Car_Name_Nissan Sunny XL,3.331275343833101e-06
+categorical__Car_Name_Hyundai Santro Xing GLS,3.3271032076403033e-06
+categorical__Car_Name_Mahindra Scorpio EX,3.2402737906520482e-06
+categorical__Fuel_Type_LPG,3.126901707418985e-06
+categorical__Car_Name_Honda Amaze VX i-DTEC,3.0361224238662154e-06
+categorical__Car_Name_Maruti Celerio ZXI,2.7566296991112407e-06
+categorical__Car_Name_Ford Ecosport 1.5 DV5 MT Titanium,2.643830271634118e-06
+categorical__Car_Name_Hyundai i10 Sportz 1.2,2.638721406963758e-06
+categorical__Car_Name_Volkswagen Vento Diesel Highline,2.3114511416402683e-06
+categorical__Car_Name_Maruti Wagon R LXI Minor,2.2084252070415215e-06
+categorical__Car_Name_Maruti Swift Vdi BSIII,2.1914633214338426e-06
+categorical__Car_Name_Tata Zest Revotron 1.2 XT,2.1687092389282e-06
+categorical__Car_Name_Honda WR-V i-DTEC VX,1.8672796250095274e-06
+categorical__Car_Name_Hyundai i10 Sportz 1.1L,1.7321177476957133e-06
+categorical__Car_Name_Mahindra Xylo D2,1.5067191006838094e-06
+categorical__Car_Name_Volkswagen Polo Diesel Trendline 1.2L,1.4198782322908872e-06
+categorical__Car_Name_Mahindra TUV 300 T6 Plus,1.4128693934919386e-06
+categorical__Car_Name_Mahindra Bolero DI,1.1754059309955834e-06
+categorical__Car_Name_Tata Safari Storme EX,1.1096773276987867e-06
+categorical__Car_Name_Mahindra Thar CRDe,1.102361634325189e-06
+categorical__Car_Name_Maruti Vitara Brezza ZDi,1.0711230241961414e-06
+categorical__Car_Name_Maruti Wagon R VXI,1.064635290763001e-06
+categorical__Car_Name_Maruti Eeco CNG 5 Seater AC BSIV,9.881477193205637e-07
+categorical__Seller_Type_infrequent_sklearn,9.866834945672834e-07
+categorical__Car_Name_Maruti Ciaz ZDi Plus SHVS,9.219709474173057e-07
+categorical__Car_Name_Hyundai i10 Era,9.189012247109283e-07
+categorical__Car_Name_Hyundai i10 Sportz,8.568678000277449e-07
+categorical__Car_Name_Hyundai i20 1.4 CRDi Asta,8.375402523539138e-07
+categorical__Car_Name_Hyundai i20 Sportz 1.4 CRDi,8.265705827344385e-07
+categorical__Car_Name_Maruti A-Star Vxi,7.904449840131908e-07
+categorical__Car_Name_Hyundai i20 Asta 1.4 CRDi,7.703508129808297e-07
+categorical__Car_Name_Toyota Etios Liva GD,7.099015683768295e-07
+categorical__Car_Name_Maruti Baleno Alpha 1.3,7.02096999041994e-07
+categorical__Car_Name_Hyundai Verna CRDi SX ABS,6.909240673097424e-07
+categorical__Car_Name_Maruti Alto LX BSIII,6.717915973573308e-07
+categorical__Car_Name_Honda Brio S MT,5.949848257968992e-07
+categorical__Car_Name_Hyundai i20 1.4 Asta Option,5.809241845160627e-07
+categorical__Car_Name_Volkswagen Polo Diesel Highline 1.2L,5.281587915660831e-07
+categorical__Car_Name_Maruti Wagon R LXI CNG,4.5758657388257325e-07
+categorical__Car_Name_Maruti Swift ZDi,4.0997231574665387e-07
+categorical__Car_Name_Hyundai Accent Executive,3.955519974917601e-07
+categorical__Car_Name_Maruti Vitara Brezza VDi Option,3.8098618007493233e-07
+categorical__Car_Name_Hyundai Verna CRDi SX,3.257062732343468e-07
+categorical__Car_Name_Maruti Wagon R LXI BS IV,2.9378034228942734e-07
+categorical__Car_Name_Maruti Wagon R Stingray VXI,2.7874475413112875e-07
+categorical__Car_Name_Hyundai Santro Xing GL Plus,2.723876899088697e-07
+categorical__Car_Name_Maruti Zen LXI,2.417404559315918e-07
+categorical__Car_Name_Hyundai i20 Magna 1.4 CRDi (Diesel),2.0741435386759554e-07
+categorical__Car_Name_Hyundai i10 Magna 1.2 iTech SE,2.007973114788593e-07
+categorical__Car_Name_Maruti Zen LX,1.350352576414829e-07
+categorical__Car_Name_Mahindra TUV 300 mHAWK100 T8,1.3489154501664817e-07
+categorical__Car_Name_Ford Fiesta Classic 1.4 Duratorq CLXI,1.0519204231993874e-07
+categorical__Car_Name_Hyundai Santro Xing XG,9.996857063874113e-08
+categorical__Car_Name_Mahindra Bolero 2011-2019 SLE,9.135378992419572e-08
+categorical__Car_Name_Maruti Wagon R LX Minor,8.597288871162526e-08
+categorical__Car_Name_Maruti Swift Dzire LDi,6.03880005542485e-08
+categorical__Car_Name_Maruti Wagon R VXI BSIII,5.216969908107128e-08
+categorical__Car_Name_Maruti Ritz VXi,3.6511705554157646e-08
+categorical__Car_Name_Renault Duster 85PS Diesel RxL,2.8385641668147806e-08
+categorical__Car_Name_Renault Duster 85PS Diesel RxE,2.772910423924548e-08
+categorical__Car_Name_Maruti Omni E 8 Str STD,2.5546267147870772e-08

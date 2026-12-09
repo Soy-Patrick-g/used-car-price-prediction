@@ -12,24 +12,20 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
-from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GroupKFold, GroupShuffleSplit, RandomizedSearchCV
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from used_car_preprocessing import CORE_CATEGORICAL, CORE_NUMERIC, build_pipeline, is_two_wheeler, wrap_log_target
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data" / "raw"
-MODEL_FILE = BASE_DIR / "best_optimized_used_car_price_model.joblib"
-METRICS_FILE = BASE_DIR / "model_comparison.csv"
-METADATA_FILE = BASE_DIR / "model_metadata.json"
+MODEL_FILE = BASE_DIR / "preprocessed_used_car_price_model.joblib"
+METRICS_FILE = BASE_DIR / "preprocessed_model_comparison.csv"
+METADATA_FILE = BASE_DIR / "preprocessed_model_metadata.json"
 REFERENCE_YEAR = 2026
 FEATURES = ["Car_Name", "Kms_Driven", "Fuel_Type", "Seller_Type", "Transmission", "Owner", "Vehicle_Age"]
 CATEGORICAL = ["Car_Name", "Fuel_Type", "Seller_Type", "Transmission", "Owner"]
-NUMERIC = ["Kms_Driven", "Vehicle_Age"]
 
 
 def _read_source(filename: str, kind: str) -> pd.DataFrame:
@@ -71,10 +67,15 @@ def load_data() -> tuple[pd.DataFrame, dict]:
     data = data.dropna(subset=required).copy()
     data = data[(data["Selling_Price"] > 0) & (data["Kms_Driven"] >= 0) & (data["Year"].between(1980, REFERENCE_YEAR))]
     data = data.drop_duplicates(subset=required).reset_index(drop=True)
+    two_wheeler = data["Source"].eq("car_data_301.csv") & data["Car_Name"].map(is_two_wheeler)
+    excluded_two_wheelers = int(two_wheeler.sum())
+    data = data.loc[~two_wheeler].copy().reset_index(drop=True)
     data["Vehicle_Age"] = REFERENCE_YEAR - data["Year"]
     for col in CATEGORICAL:
         data[col] = data[col].fillna("Unknown").astype(str)
-    summary = {"source_rows": raw_counts, "combined_valid_unique_rows": int(len(data)), "currency": "INR", "reference_year": REFERENCE_YEAR}
+    summary = {"source_rows": raw_counts, "combined_valid_unique_rows": int(len(data)),
+               "excluded_two_wheeler_rows": excluded_two_wheelers,
+               "currency": "INR", "reference_year": REFERENCE_YEAR}
     return data, summary
 
 
@@ -88,28 +89,24 @@ def main() -> None:
     y_train, y_test = y.iloc[train_indices], y.iloc[test_indices]
     train_groups = groups.iloc[train_indices]
 
-    preprocessor = ColumnTransformer([
-        ("numeric", Pipeline([("imputer", SimpleImputer(strategy="median")), ("scaler", StandardScaler())]), NUMERIC),
-        ("categorical", Pipeline([("imputer", SimpleImputer(strategy="most_frequent")), ("onehot", OneHotEncoder(handle_unknown="ignore", min_frequency=2))]), CATEGORICAL),
-    ])
-    base = Pipeline([("preprocessor", preprocessor), ("regressor", Ridge())])
     rows = []
 
     # A regularized linear baseline and two tree ensembles form the comparison.
     candidates = {
-        "Ridge Regression": (base, {"regressor__alpha": [0.1, 1.0, 10.0, 100.0]}),
-        "Random Forest": (Pipeline([("preprocessor", preprocessor), ("regressor", RandomForestRegressor(random_state=42, n_jobs=-1))]), {
-            "regressor__n_estimators": [300, 500], "regressor__max_features": [0.7, 1.0],
-            "regressor__min_samples_leaf": [1, 2, 4], "regressor__max_depth": [None, 20, 35]}),
-        "Extra Trees": (Pipeline([("preprocessor", preprocessor), ("regressor", ExtraTreesRegressor(random_state=42, n_jobs=-1))]), {
-            "regressor__n_estimators": [300, 500], "regressor__max_features": [0.7, 1.0],
-            "regressor__min_samples_leaf": [1, 2, 4], "regressor__max_depth": [None, 20, 35]}),
+        "Ridge Regression": (build_pipeline(Ridge(), model_family="linear"), {"regressor__alpha": [0.1, 1.0, 10.0, 100.0]}),
+        "Ridge Regression (log target)": (wrap_log_target(build_pipeline(Ridge(), model_family="linear")), {"regressor__regressor__alpha": [0.1, 1.0, 10.0, 100.0]}),
+        "Random Forest": (build_pipeline(RandomForestRegressor(random_state=42, n_jobs=1), model_family="tree"), {
+            "regressor__n_estimators": [150, 250], "regressor__max_features": [0.7, 1.0],
+            "regressor__min_samples_leaf": [2, 4], "regressor__max_depth": [None, 24]}),
+        "Extra Trees": (build_pipeline(ExtraTreesRegressor(random_state=42, n_jobs=1), model_family="tree"), {
+            "regressor__n_estimators": [150, 250], "regressor__max_features": [0.7, 1.0],
+            "regressor__min_samples_leaf": [2, 4], "regressor__max_depth": [None, 24]}),
     }
     fitted = {}
     for name, (pipeline, params) in candidates.items():
-        search = RandomizedSearchCV(pipeline, params, n_iter=min(12, int(np.prod([len(v) for v in params.values()]))),
+        search = RandomizedSearchCV(pipeline, params, n_iter=min(6, int(np.prod([len(v) for v in params.values()]))),
                                     scoring="neg_mean_absolute_error", cv=GroupKFold(n_splits=5), random_state=42,
-                                    n_jobs=-1, refit=True, return_train_score=False)
+                                    n_jobs=2, pre_dispatch=2, refit=True, return_train_score=False)
         search.fit(X_train, y_train, groups=train_groups)
         prediction = search.best_estimator_.predict(X_test)
         rows.append({"Model": name, "CV_MAE": -float(search.best_score_),
@@ -127,8 +124,10 @@ def main() -> None:
     # Refit the selected configuration on all rows only after holdout evaluation.
     best_pipeline.fit(X, y)
     joblib.dump(best_pipeline, MODEL_FILE)
-    metadata = {**data_summary, "artifact_schema_version": 2, "selected_model": best_name, "features": FEATURES,
-                "categorical_features": CATEGORICAL, "numeric_features": NUMERIC,
+    metadata = {**data_summary, "artifact_schema_version": 3, "selected_model": best_name, "features": FEATURES,
+                "categorical_features": CORE_CATEGORICAL, "numeric_features": CORE_NUMERIC,
+                "feature_engineering": ["owner count ordinal normalization", "mileage per year", "log-age × log-mileage interaction"],
+                "preprocessing": {"numeric_imputation": "median with missingness indicators", "categorical_imputation": "most_frequent", "nominal_encoding": "one-hot with min_frequency=10", "linear_numeric_transform": "log1p for mileage and mileage/year; standard scaling", "tree_numeric_transform": "raw numeric values; no scaling"},
                 "selection_metric": "5-fold grouped CV MAE by normalized vehicle name on training partition",
                 "holdout_strategy": "20% group holdout by normalized vehicle name",
                 "test_rows": int(len(y_test)), "model_file": MODEL_FILE.name,
